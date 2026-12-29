@@ -1,0 +1,26 @@
+# Testing the static site
+
+Run these commands from the repository root with Node.js and Python 3 available.
+
+```sh
+node build.mjs
+find dist/Ontarchon-public -name '*.html' | wc -l
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+The current build produces 41 HTML files. One is the root redirect and 20 belong to each language. The count catches missing routes. Browser checks catch missing scripts, wrong content and broken navigation.
+
+## Browser checks
+
+1. Open the [root](http://127.0.0.1:8080/Ontarchon-public/). A browser listing Dutch should land on `/nl/`. Other preferences should select `/en/`.
+2. Focus a map link with Tab, then follow it with Enter. Check the destination title and heading.
+3. Open the [English catalogue](http://127.0.0.1:8080/Ontarchon-public/en/products.html). Check all 13 cards, including products outside the map.
+4. Load [Dutch Relay](http://127.0.0.1:8080/Ontarchon-public/nl/product/relay/) directly, refresh, then switch to English. Verify the product remains Relay and the URL retains the project prefix.
+5. Follow the five primary links in both languages. Check the console for errors and network requests for missing styles, icons, scripts and dictionaries.
+6. Repeat the affected flow on a narrow screen and run the [accessibility checklist](../ACCESSIBILITY.md#reviewing-a-change).
+
+## Documentation checks
+
+Preview Markdown on GitHub, follow relative links from their own directories and check examples from a clean checkout. Use `git diff --check` for whitespace errors. Keep publishing commands out of a routine preview.
+
+Record browser, viewport, language, route and results in the pull request. Say which checks you skipped.
