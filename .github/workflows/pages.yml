@@ -1,7 +1,8 @@
 name: Publish Ontarchon
 on:
   push:
-    tags: ['v*']
+    branches: [master]
+    paths: [VERSION]
   release:
     types: [published]
   workflow_dispatch:
@@ -16,16 +17,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
+      - id: version
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then tag=$(cat VERSION); fi
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ steps.version.outputs.tag }}
           persist-credentials: false
       - run: node build.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/Ontarchon-public
   release:
-    if: github.event_name == 'push'
+    if: github.event_name != 'release'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -33,11 +46,12 @@ jobs:
     steps:
       - name: Publish tagged release
         env:
+          TAG: ${{ needs.build.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" ||
-            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --title "Ontarchon website $GITHUB_REF_NAME" \
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" ||
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "Ontarchon website $TAG" \
               --notes "Explore the interactive product map, architecture, standards and product guides in English and Dutch at https://endeavoury.github.io/Ontarchon-public/."
   deploy:
     needs: [build, release]

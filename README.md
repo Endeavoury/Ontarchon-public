@@ -11,4 +11,4 @@ The build combines the HTML templates with the shared navigation and styles, the
 
 ## Publish
 
-Push a new version tag such as `v1.0.1` to build the site, create the GitHub release and deploy it to Pages. Publishing a release through GitHub also deploys its tag. Use the manual workflow to redeploy an existing version.
+Push a version tag such as `v1.0.1`, then update `VERSION` on `master` to build the site, create the GitHub release and deploy it to Pages. Publishing a release through GitHub also deploys its tag. Use the manual workflow to redeploy an existing version.
