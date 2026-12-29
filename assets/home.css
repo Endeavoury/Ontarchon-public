@@ -1,0 +1,24 @@
+html:has(.home-body), .home-body { min-height:100%; overflow-x:hidden; background:#061824 }
+.home-body { margin:0; color:#eaf6f4 }
+.intelligence-hero { position:relative; display:grid; grid-template-columns:minmax(0,.85fr) minmax(36rem,1.15fr); align-items:center; gap:clamp(3rem,7vw,8rem); min-height:calc(100svh - 84px); padding:clamp(5rem,9vw,8rem) max(1.5rem,calc((100vw - 1380px)/2)); overflow:hidden; color:#fff; }
+.graph-title,.device-home { position:relative; z-index:8; min-width:0 }
+.system-status { display:inline-flex; align-items:center; gap:.55rem; padding:.55rem .75rem; border:1px solid rgb(87 205 189 / 30%); border-radius:99px; background:rgb(9 38 48 / 72%); color:#9ad3ce; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase }
+.system-status span { width:.45rem; height:.45rem; border-radius:50%; background:#52ead3; box-shadow:0 0 12px #52ead3 }
+.graph-title h1 { max-width:11ch; margin:1.6rem 0 1.25rem; font-size:clamp(3.5rem,6vw,6.75rem); line-height:.94; letter-spacing:-.065em }
+.graph-title h1 i { color:#54d8c5; font-family:Georgia,serif; font-weight:400 }
+.graph-title>p { max-width:38rem; margin:0; color:#a2bdc0; font-size:clamp(1rem,1.2vw,1.2rem); line-height:1.7 }
+.hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:2rem }
+.enter-suite,.secondary-action { display:inline-flex; align-items:center; min-height:2.9rem; padding:.75rem 1rem; border-radius:.4rem; color:#d9efec; font-size:.78rem; font-weight:750; letter-spacing:.04em; text-decoration:none }
+.enter-suite { border:1px solid #54d8c5; background:#168f82 }.enter-suite span{margin-left:.9rem}.secondary-action{border:1px solid rgb(97 207 193 / 30%);background:rgb(9 38 48 / 72%)}
+.enter-suite:hover,.secondary-action:hover{border-color:#88e8dc;transform:translateY(-1px)}.enter-suite:focus-visible,.secondary-action:focus-visible,.device-product:focus-visible{outline:3px solid #8cf4e6;outline-offset:3px}
+.constellation,.graph-legend { display:none }
+.device-home { padding:clamp(1.5rem,3vw,2.5rem); border:1px solid rgb(117 207 195 / 24%); border-radius:1rem; background:rgb(7 29 39 / 82%); box-shadow:0 30px 90px rgb(0 0 0 / 28%); backdrop-filter:blur(18px) }
+.suite-heading>span { color:#63daca; font-size:.68rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase }
+.suite-heading h2 { margin:.75rem 0; color:#f3fbfa; font-size:clamp(1.65rem,2.3vw,2.5rem); line-height:1.1; letter-spacing:-.035em }
+.suite-heading p { max-width:60ch; margin:0; color:#8fadb0; line-height:1.6 }
+.device-products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-top:2rem }
+.device-product { display:grid; grid-template-columns:2.5rem minmax(0,1fr) auto; align-items:center; gap:.85rem; min-width:0; padding:1rem; border:1px solid rgb(117 207 195 / 18%); border-radius:.65rem; background:rgb(15 51 62 / 64%); color:#e5f4f2; text-decoration:none; transition:border-color .2s ease,background .2s ease,transform .2s ease }
+.device-product:hover{border-color:#53d8c5;background:#104452;transform:translateY(-2px)}.device-product svg,.device-product>i{width:2rem;height:2rem;color:#58dbc9}.device-product>i{display:grid;place-items:center;font-size:1.6rem;font-style:normal}.device-product span{display:flex;min-width:0;flex-direction:column}.device-product b,.device-product small{overflow-wrap:anywhere}.device-product b{font-size:.9rem}.device-product small{margin-top:.2rem;color:#86a7a9;font-size:.72rem}.device-product em{color:#52777c;font-size:.68rem;font-style:normal;font-weight:800}
+@media(max-width:1100px){.home-header nav{display:none}.menu{display:block;color:#fff}.intelligence-hero{grid-template-columns:1fr;min-height:auto}.graph-title h1{max-width:14ch}}
+@media(max-width:620px){.intelligence-hero{padding-block:4rem}.graph-title h1{font-size:clamp(3rem,15vw,4.25rem)}.hero-actions,.hero-actions a{width:100%}.hero-actions a{justify-content:center}.device-products{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#intelligence-canvas{display:none}.device-product,.enter-suite,.secondary-action{transition:none}}

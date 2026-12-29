@@ -1,0 +1,34 @@
+.skip-link {
+  position: fixed; z-index: 10000; inset-block-start: .5rem; inset-inline-start: .5rem;
+  padding: .75rem 1rem; border: 3px solid #62e2d1; border-radius: .35rem;
+  background: #fff; color: #071211; font-weight: 700; transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+#main-content { scroll-margin-top: 7rem; outline: none; }
+.motion-toggle {
+  position: fixed; z-index: 120; inset-inline-end: max(5rem, calc(env(safe-area-inset-right) + 4rem));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom)); min-width: 44px; min-height: 44px;
+  padding: .55rem .8rem; border: 1px solid #718c89; border-radius: .35rem;
+  background: #071211; color: #f4fbfa; font: 600 .75rem/1.3 Inter, ui-sans-serif, system-ui, sans-serif; cursor: pointer;
+}
+.motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
+.page-card { position: relative; }
+.page-card h2 > a { color: inherit; text-decoration: none; }
+.page-card h2 > a::after { content: ""; position: absolute; inset: 0; }
+.page-card h2 > a:focus-visible { outline-offset: 6px; }
+.language-toggle, .menu, .motion-toggle { min-width: 44px !important; min-height: 44px !important; }
+a, button { touch-action: manipulation; scroll-margin-block: 7rem 5rem; }
+section[id] { scroll-margin-top: 7rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .motion-toggle { display: none; }
+}
+@media (max-width: 320px), (min-resolution: 3dppx) {
+  .home-body { overflow: auto !important; }
+  .intelligence-hero { min-height: 100svh; height: auto !important; }
+  .device-home { max-height: none !important; overflow: visible !important; }
+  .site-header { position: relative !important; }
+  .language-toggle, .motion-toggle { position: absolute !important; }
+}
+@media (forced-colors: active) { .skip-link, .motion-toggle { border: 2px solid ButtonText; } }

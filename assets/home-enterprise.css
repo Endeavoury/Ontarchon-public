@@ -1,0 +1,94 @@
+/* Final home-specific cascade after the legacy shared responsive layer. */
+.home-body .graph-title {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+}
+
+.home-body .enter-suite {
+  position: static !important;
+  inset: auto !important;
+  width: auto;
+  transform: none !important;
+  white-space: normal !important;
+}
+
+@media (max-width: 560px) {
+  .home-body .enter-suite { width: 100%; }
+}
+
+/* Product topology: Nexus joins domains; each Node has its own tools. */
+.home-body .intelligence-hero {
+  grid-template-columns: minmax(19rem, .75fr) minmax(0, 1.5fr);
+  gap: clamp(1rem, 3vw, 4rem);
+  padding-block: clamp(3rem, 5vh, 6rem);
+  padding-inline: max(1.5rem, calc((100vw - 1520px) / 2));
+}
+.home-body .graph-title h1 { font-size: clamp(3.4rem, 5vw, 6rem); }
+.home-header nav a.button { display: inline-flex; align-items: center; min-height: 2.4rem; padding: .55rem .85rem; border: 1px solid #65e2d2; border-radius: .5rem; background: #168f82; color: #f2fffc !important; box-shadow: 0 6px 18px #159a8a2b; letter-spacing: .02em; transition: background .2s ease-out, border-color .2s ease-out, transform .2s ease-out; }
+.home-header nav a.button:hover { border-color: #a1f5e8; background: #1eaa9b; color: #fff !important; transform: translateY(-1px); }
+.product-intelligence { position: relative; z-index: 8; min-width: 0; width: 100%; max-width: 860px; margin-inline: auto; align-self: center; }
+.graph-caption { display: flex; align-items: center; gap: .7rem; color: #a2c6c8; font-size: .64rem; text-transform: uppercase; letter-spacing: .15em; }
+.graph-caption-rule { flex: 1; height: 1px; background: linear-gradient(90deg, #55cabb55, #55cabb11); }
+.graph-signal { width: 6px; height: 6px; border-radius: 50%; background: #67e5d3; box-shadow: 0 0 12px #67e5d3; }
+.intelligence-map { position: relative; aspect-ratio: 900 / 760; margin-block: .75rem; }
+.intelligence-connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map-orbits { fill: none; stroke: #5baeb622; stroke-width: 1; stroke-dasharray: 3 9; }
+.map-edge { fill: none; stroke: #67b3ba66; stroke-width: 1; transition: opacity .24s ease-out, stroke .24s ease-out; }
+.map-edge.domain-edge { stroke: #63dbc69a; stroke-width: 1.5; }
+.map-edge .edge-flow { stroke: #97f9e9; stroke-width: 2; stroke-dasharray: 3 110; animation: graph-flow 9s linear infinite; }
+.map-node {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: 126px; max-width: 17%; color: #e5f5f4; text-decoration: none;
+  transition: opacity .24s ease-out; border-radius: 12px;
+}
+.map-symbol { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #5caaac70; border-radius: 13px; color: #90d6d7; background: linear-gradient(150deg, #153c4b, #092632); box-shadow: 0 8px 22px #0003, inset 0 1px #b0f5ef0d; transition: border-color .24s ease-out, box-shadow .24s ease-out, transform .24s ease-out; }
+.map-symbol svg, .map-symbol img { width: 24px; height: 24px; }
+.map-name { margin-top: 8px; font-size: clamp(.7rem, 1vw, .9rem); font-weight: 700; letter-spacing: .025em; }
+.map-description { margin-top: 2px; color: #9ab6be; font-size: clamp(.6rem, .75vw, .7rem); line-height: 1.4; }
+.map-node.domain .map-symbol { width: 72px; height: 72px; border-radius: 50%; border-color: #50cbb794; background: radial-gradient(circle at 35% 25%, #1d5b63, #0a2b39 75%); color: #79e8d3; box-shadow: 0 0 0 5px #53dac607, 0 0 35px #36c5b413; }
+.map-node.domain svg { width: 32px; height: 32px; }
+.node-status { position: absolute; right: 3px; bottom: 6px; width: 8px; height: 8px; background: #7cf1c6; border: 2px solid #123b43; border-radius: 50%; }
+.map-node.hub { width: 170px; max-width: 20%; }
+.map-node.hub .map-symbol { width: 112px; height: 112px; border-radius: 50%; color: #c5fff3; background: radial-gradient(circle at 35% 25%, #298d89, #105158 60%, #0c303e); border-color: #76e8d1; box-shadow: 0 0 0 7px #61e9d010, 0 0 0 18px #61e9d007, 0 0 65px #42d6bc30; }
+.map-node.hub svg { width: 50px; height: 50px; }
+.map-node.hub .map-name { font-size: 1.25rem; }
+.map-node.map-product .map-symbol { border-color: #69d9c9; color: #a4f4e5; }
+.map-node:hover .map-symbol, .map-node:focus-visible .map-symbol { transform: translateY(-3px); border-color: #b3ffec; box-shadow: 0 0 30px #5cebd642; }
+.map-node:focus-visible { outline: 2px solid #a3f8e9; outline-offset: 7px; }
+.intelligence-map.has-selection .map-edge { opacity: .13; }
+.intelligence-map.has-selection .map-edge.is-connected { opacity: 1; stroke: #a0f4e2; }
+.intelligence-map.has-selection .map-node { opacity: .32; }
+.intelligence-map.has-selection .map-node.is-connected { opacity: 1; }
+.map-footer { display: flex; gap: 1.5rem; align-items: center; padding-top: 1.2rem; border-top: 1px solid #6fc9bf26; color: #9ebabe; font-size: .65rem; }
+.map-footer span { display: inline-flex; align-items: center; gap: .5rem; }
+.legend-node { width: 9px; height: 9px; border: 1px solid #75ddcd; border-radius: 50%; }
+.legend-edge { width: 18px; height: 1px; background: #7ac4c7; }
+.legend-pulse { width: 5px; height: 5px; border-radius: 50%; background: #a3ffe4; box-shadow: 0 0 7px #70ebd0; }
+@keyframes graph-flow { to { stroke-dashoffset: -452; } }
+@media (max-width: 1100px) {
+  .home-body .intelligence-hero { grid-template-columns: 1fr; gap: 3rem; }
+  .product-intelligence { width: 100%; max-width: 850px; margin-inline: auto; }
+  .home-body .graph-title h1 { max-width: 15ch; }
+}
+@media (max-width: 620px) {
+  .intelligence-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem .6rem; aspect-ratio: auto; padding-block: 1.5rem; }
+  .intelligence-connections { display: none; }
+  .map-node, .map-node.hub { position: static; transform: none; width: auto; max-width: none; min-height: 80px; }
+  .map-node.hub { grid-column: 1 / -1; padding-bottom: 1.5rem; border-bottom: 1px solid #6fc9bf26; }
+  .map-node.domain .map-symbol { width: 54px; height: 54px; }
+  .map-node.domain:not(.featured) { display: none; }
+  .map-name { font-size: .8rem; }
+  .map-description { font-size: .65rem; }
+  .map-footer { flex-wrap: wrap; gap: .8rem; }
+  .graph-caption { font-size: .55rem; letter-spacing: .09em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-edge .edge-flow { animation: none; }
+  .map-node, .map-symbol, .map-edge { transition: none; }
+}
+@media (forced-colors: active) {
+  .map-symbol { border-color: LinkText; }
+  .map-edge { stroke: CanvasText; }
+}

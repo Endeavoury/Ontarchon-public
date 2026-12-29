@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ontarchon product guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="page.css">
+    <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span
+        class="brand-mark">O</span><span><b>ONTARCHON</b><small>Product guide</small></span></a>
+    <nav><a href="products.html">Products</a><a href="index.html#demo" class="button button-small">Demo <span>↗</span></a>
+    </nav>
+</header>
+<main class="page-main">
+    <section class="page-hero">
+        <p class="eyebrow">Ontarchon documentation</p>
+        <h1>The enterprise guide to meaningful master data.</h1>
+        <p class="docs-lead">Product roles, operating model, architecture, standards and trust controls for federated
+            enterprise environments.</p></section>
+    <section id="product-family" class="doc-section"><p class="eyebrow">01 / Product family</p>
+        <h2>One language for every data domain.</h2>
+        <div class="doc-table">
+            <div><b>Ontarchon Node</b><span>Authoritative runtime for one domain: data, identifiers, relationships, validation and history.</span>
+            </div>
+            <div><b>Ontarchon Studio</b><span>Human workspace for one Node: topology, records, semantics and audit history.</span>
+            </div>
+            <div><b>Ontarchon Nexus</b><span>Enterprise control plane for Registry discovery, global search and dependencies.</span>
+            </div>
+            <div><b>Forge · Semantics · Chronicle</b><span>Model design, interoperable meaning, immutable versions and evidence.</span>
+            </div>
+            <div><b>Steward ·
+                Resolve</b><span>Authority, ownership, quality governance, matching and golden records.</span></div>
+            <div><b>Gateway · Relay</b><span>OpenAPI REST operations, bulk APIs and event delivery.</span></div>
+        </div>
+    </section>
+    <section id="lifecycle" class="doc-section"><p class="eyebrow">02 / Operating model</p>
+        <h2>Model once. Operate continuously.</h2>
+        <div class="doc-steps">
+            <div><strong>01</strong>
+                <h3>Define</h3>
+                <p>Shape a canonical model in Forge. Every change is reviewable and versioned.</p></div>
+            <div><strong>02</strong>
+                <h3>Publish</h3>
+                <p>Node generates APIs, schemas, MIM and semantic artefacts.</p></div>
+            <div><strong>03</strong>
+                <h3>Govern</h3>
+                <p>Stewards assign authority, monitor quality and retain history.</p></div>
+            <div><strong>04</strong>
+                <h3>Connect</h3>
+                <p>Gateway and Relay deliver trusted data to applications and partners.</p></div>
+        </div>
+    </section>
+    <section id="architecture" class="doc-section"><p class="eyebrow">03 / Architecture</p>
+        <h2>Federation without fragmentation.</h2>
+        <p>Deploy Nodes where ownership requires them. Registry records endpoints, authority and owners. Nexus consumes
+            those declarations rather than copying master data; Studio remains bounded to one Node.</p>
+        <kanonis-code-block label='Ontarchon'>Forge → Node → Gateway / Semantics → Nexus | Chronicle + Steward |
+            Registry
+        </kanonis-code-block>
+    </section>
+    <section id="standards" class="doc-section"><p class="eyebrow">04 / Standards</p>
+        <h2>Interoperability is built in.</h2>
+        <p>OpenAPI 3.1, JSON Schema, MIM, NL-SBB, RDF, OWL, SHACL, OAuth 2.0, OpenID Connect, PKCE, TOOI URI strategy
+            and RFC 9457 make Ontarchon understandable to people and machines.</p></section>
+    <section id="trust" class="doc-section"><p class="eyebrow">05 / Trust model</p>
+        <h2>Evidence for every decision.</h2>
+        <div class="trust-grid">
+            <div><h3>Least privilege</h3>
+                <p>Keycloak identity and ABAC restrict access by role, system and object type.</p></div>
+            <div><h3>Immutable history</h3>
+                <p>Mutations create versions and audit evidence, including safe relationship migrations.</p></div>
+            <div><h3>Clear authority</h3>
+                <p>Every root type has an explicit authoritative Node and owner.</p></div>
+            <div><h3>Operational isolation</h3>
+                <p>Databases, volumes and configuration remain isolated per Node.</p></div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

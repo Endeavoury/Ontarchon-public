@@ -1,0 +1,39 @@
+/* Homepage appearance shared by every public page. */
+.home-header { position:relative; z-index:30; max-width:1500px; border-bottom-color:rgb(117 207 197 / 14%); background:rgb(5 23 34 / 88%); backdrop-filter:blur(16px) }
+.brand-light,.brand-light small,.home-header nav a { color:#d7e8e7 }.brand-light small { opacity:.62 }
+.intelligence-hero, .site-background { background: radial-gradient(circle at 76% 42%,#124a55 0,transparent 32%),radial-gradient(circle at 18% 78%,#0e3542 0,transparent 28%),linear-gradient(145deg,#051722,#0a2634 56%,#061924); }
+#intelligence-canvas,.graph-grid,.hero-glow { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.graph-grid { opacity:.14; background-image:linear-gradient(#75cfc51b 1px,transparent 1px),linear-gradient(90deg,#75cfc51b 1px,transparent 1px); background-size:42px 42px; mask-image:radial-gradient(circle at 65% 50%,#000,transparent 72%) }
+.hero-glow { width:24rem; height:24rem; border-radius:50%; filter:blur(120px); opacity:.14 }.glow-one{left:63%;top:26%;background:#39dfca}.glow-two{left:10%;top:64%;background:#2ba4cf}
+
+/* Keep page content and the footer open to the shared animated backdrop. */
+body:not(.home-body) .page-main,
+body:not(.home-body) .docs,
+body > footer { background: transparent !important; }
+
+.site-background { position: fixed; inset: 84px 0 0; z-index: 0; overflow: hidden; pointer-events: none; }
+body:not(.home-body) > .site-background { position: fixed; z-index: 0; }
+body, .home-body { overflow: visible !important; }
+
+/* Keep navigation visible while the page scrolls at every screen size. */
+body > .site-header { position: sticky !important; top: 0; z-index: 40; max-width: none !important; }
+body > .motion-toggle, body > .language-toggle { position: fixed; z-index: 120; }
+.docs-nav { position: static; margin-top: 0; background: transparent; backdrop-filter: none; flex-wrap: wrap; white-space: normal; }
+body > .skip-link { position: fixed; z-index: 10000; }
+@media (min-width: 901px) {
+  .site-header.home-header nav { display: flex; }
+  .site-header.home-header .menu { display: none !important; }
+}
+@media (max-width: 900px) {
+  .site-header.home-header { height: 76px; }
+  .site-header.home-header nav { position: absolute; top: 100%; display: none; }
+  .site-header.home-header nav.is-open { display: flex; }
+  .site-background { top: 76px; }
+}
+@media (max-width: 560px) {
+  .site-header.home-header { height: 68px; }
+  .site-background { top: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intelligence-canvas { display: none; }
+}
