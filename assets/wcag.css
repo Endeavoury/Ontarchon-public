@@ -26,7 +26,6 @@ section[id] { scroll-margin-top: 7rem; }
 }
 @media (max-width: 320px), (min-resolution: 3dppx) {
   .home-body { overflow: auto !important; }
-  .intelligence-hero { min-height: 100svh; height: auto !important; }
   .device-home { max-height: none !important; overflow: visible !important; }
   .site-header { position: relative !important; }
   .language-toggle, .motion-toggle { position: absolute !important; }

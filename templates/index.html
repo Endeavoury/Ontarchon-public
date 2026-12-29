@@ -1,92 +1,118 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ontarchon is the intelligent meaning layer for authoritative enterprise master data."><title>Ontarchon | The intelligent meaning layer</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ontarchon — Federated master data management</title>
+  <meta name="description" content="Manage master data across independently governed domains. Explore the five Ontarchon products and try ten Dutch registries with fictional data.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+</head>
 <body class="home-body">
-  <header class="site-header home-header"><a class="brand brand-light" href="index.html"><span class="brand-mark">O</span><span><b>ONTARCHON</b><small>The intelligent meaning layer</small></span></a><nav><a href="platform.html">Platform</a><a href="products.html">Products</a><a href="architecture.html">Architecture</a><a href="standards.html">Standards</a><a href="documentation.html">Documentation</a></nav><button class="menu" aria-label="Open menu">☰</button></header>
-  <main class="intelligence-hero">
-    <canvas id="intelligence-canvas" aria-hidden="true"></canvas>
-    <div class="graph-grid" aria-hidden="true"></div><div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
-    <div class="graph-title"><div class="system-status"><span></span> Enterprise master data platform</div><h1>One connected<br><i>meaning layer.</i></h1><p>Model, govern, publish, and discover authoritative data across your organization.</p><div class="hero-actions"><a class="enter-suite" href="products.html">Explore the product suite <span>→</span></a><a class="secondary-action" href="documentation.html">Read the documentation</a></div></div>
-    <section class="product-intelligence" aria-label="Interactive Ontarchon product graph">
-      <div class="graph-caption"><span class="graph-signal"></span><span>Ontarchon suite</span><span class="graph-caption-rule"></span><span>Connected topology</span></div>
-      <div class="intelligence-map" id="demo">
-        <svg class="intelligence-connections" viewBox="0 0 900 760" aria-hidden="true">
-          <defs><radialGradient id="hub-aura"><stop stop-color="#45dfcb" stop-opacity=".15"/><stop offset="1" stop-color="#45dfcb" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="420" cy="410" r="235" fill="url(#hub-aura)"/>
-          <g class="map-orbits"><circle cx="420" cy="410" r="135"/><circle cx="420" cy="410" r="275"/><path d="M625 235L485 80Q650 -20 810 95L815 245L810 375Z"/></g>
-          <g class="map-edge domain-edge" data-from="nexus" data-to="node-a"><path d="M420 410L215 235"/><path class="edge-flow" style="animation-delay:-0s" d="M420 410L215 235"/></g>
-          <g class="map-edge domain-edge" data-from="nexus" data-to="node-b"><path d="M420 410L625 235"/><path class="edge-flow" style="animation-delay:-0.7s" d="M420 410L625 235"/></g>
-          <g class="map-edge domain-edge" data-from="nexus" data-to="node-c"><path d="M420 410L215 585"/><path class="edge-flow" style="animation-delay:-1.4s" d="M420 410L215 585"/></g>
-          <g class="map-edge domain-edge" data-from="nexus" data-to="node-d"><path d="M420 410L625 585"/><path class="edge-flow" style="animation-delay:-2.0999999999999996s" d="M420 410L625 585"/></g>
-          <g class="map-edge " data-from="nexus" data-to="lexicon"><path d="M420 410L420 220"/><path class="edge-flow" style="animation-delay:-2.8s" d="M420 410L420 220"/></g>
-          <g class="map-edge " data-from="nexus" data-to="ontology"><path d="M420 410L225 410"/><path class="edge-flow" style="animation-delay:-3.5s" d="M420 410L225 410"/></g>
-          <g class="map-edge " data-from="nexus" data-to="semantics"><path d="M420 410L615 410"/><path class="edge-flow" style="animation-delay:-4.199999999999999s" d="M420 410L615 410"/></g>
-          <g class="map-edge " data-from="nexus" data-to="relay"><path d="M420 410L420 610"/><path class="edge-flow" style="animation-delay:-4.8999999999999995s" d="M420 410L420 610"/></g>
-          <g class="map-edge " data-from="node-b" data-to="audit"><path d="M625 235L485 80"/><path class="edge-flow" style="animation-delay:-5.6s" d="M625 235L485 80"/></g>
-          <g class="map-edge " data-from="node-b" data-to="gateway"><path d="M625 235L650 70"/><path class="edge-flow" style="animation-delay:-6.3s" d="M625 235L650 70"/></g>
-          <g class="map-edge " data-from="node-b" data-to="studio"><path d="M625 235L810 95"/><path class="edge-flow" style="animation-delay:-7s" d="M625 235L810 95"/></g>
-          <g class="map-edge " data-from="node-b" data-to="graph"><path d="M625 235L815 245"/><path class="edge-flow" style="animation-delay:-7.699999999999999s" d="M625 235L815 245"/></g>
-          <g class="map-edge " data-from="node-b" data-to="registry"><path d="M625 235L810 375"/><path class="edge-flow" style="animation-delay:-8.399999999999999s" d="M625 235L810 375"/></g>
-        </svg>
-        <a class="map-node hub" data-map-node="nexus" data-product="Nexus" href="/en/product/nexus" style="--x:46.667%;--y:53.947%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#nexus"/></svg></span>
-          <span class="map-name">Nexus</span><span class="map-description">Enterprise landscape</span>
+  <header class="site-header">
+    <a class="brand" href="index.html">Ontarchon</a>
+    <nav><a href="products.html">Products</a><a href="documentation.html">Documentation</a></nav>
+  </header>
+  <main>
+    <section class="intelligence-hero">
+      <canvas id="intelligence-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow">Federated master data management</p>
+          <h1>Master data. <br><em>Clear ownership.</em></h1>
+          <p class="lead">Ontarchon connects the records your teams rely on. Each team manages its own data, while everyone can find the source, understand the definitions and trace changes.</p>
+          <div class="actions">
+            <a class="primary" href="/demo">Explore the demo <span aria-hidden="true">↗</span></a>
+            <a class="secondary" href="#products">Meet the products <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="city-frame"><img class="city" src="/brand/city.webp" width="1254" height="1254" fetchpriority="high" alt="A Dutch canal district above a parcel map and a network of connected records"></div>
+      </div>
+    </section>
+    <div class="standards-strip">
+      <div class="wrap">
+        <a href="standards.html">Open standards <span aria-hidden="true">→</span></a>
+        <b>OpenAPI 3.1</b><b>JSON Schema</b><b>MIM 1.2</b><b>NL-SBB</b><b>SKOS</b><b>RDF / OWL</b>
+      </div>
+    </div>
+    <section class="wrap split chapter" id="products">
+      <div>
+        <p class="eyebrow">Product suite</p>
+        <h2>Five products, one shared vocabulary.</h2>
+        <p>Start with the task at hand. An architect can follow dependencies across domains while a steward works on one record.</p>
+        <a class="inline-link" href="products.html">All products and capabilities <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="suite-list">
+        <a class="suite-row" data-product="Nexus" href="product/nexus">
+          <img src="/brand/icons/nexus.svg" width="36" height="36" alt="">
+          <div><h3 data-i18n-ignore>Nexus</h3><span>Find the source</span></div>
+          <p>Search across registries, see which systems depend on each other and open the domain that owns a record.</p><i aria-hidden="true">↗</i>
         </a>
-        <a class="map-node domain" data-map-node="node-a" data-product="Node" href="/en/product/node" style="--x:23.889%;--y:30.921%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#node"/></svg><span class="node-status"></span></span>
-          <span class="map-name">Node</span><span class="map-description">Authoritative runtime</span>
+        <a class="suite-row" data-product="Studio" href="product/studio">
+          <img src="/brand/icons/studio.svg" width="36" height="36" alt="">
+          <div><h3 data-i18n-ignore>Studio</h3><span>Manage records</span></div>
+          <p>Inspect a single domain, correct a field and compare versions to see exactly what changed.</p><i aria-hidden="true">↗</i>
         </a>
-        <a class="map-node domain featured" data-map-node="node-b" data-product="Node" href="/en/product/node" style="--x:69.444%;--y:30.921%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#node"/></svg><span class="node-status"></span></span>
-          <span class="map-name">Node</span><span class="map-description">Authoritative runtime</span>
+        <a class="suite-row" data-product="Node" href="product/node">
+          <img src="/brand/icons/node.svg" width="36" height="36" alt="">
+          <div><h3 data-i18n-ignore>Node</h3><span>Publish data</span></div>
+          <p>Define identifiers, fields and relationships in a model. Node uses it to validate records and publish an API.</p><i aria-hidden="true">↗</i>
         </a>
-        <a class="map-node domain" data-map-node="node-c" data-product="Node" href="/en/product/node" style="--x:23.889%;--y:76.974%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#node"/></svg><span class="node-status"></span></span>
-          <span class="map-name">Node</span><span class="map-description">Authoritative runtime</span>
+        <a class="suite-row" data-product="Lexicon" href="product/lexicon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg>
+          <div><h3 data-i18n-ignore>Lexicon</h3><span>Define terms</span></div>
+          <p>Give each concept a definition, alternative names and a stable reference that other teams can use.</p><i aria-hidden="true">↗</i>
         </a>
-        <a class="map-node domain" data-map-node="node-d" data-product="Node" href="/en/product/node" style="--x:69.444%;--y:76.974%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#node"/></svg><span class="node-status"></span></span>
-          <span class="map-name">Node</span><span class="map-description">Authoritative runtime</span>
-        </a>
-        <a class="map-node tool map-product" data-map-node="lexicon" data-product="Lexicon" href="/en/product/lexicon" style="--x:46.667%;--y:28.947%">
-          <span class="map-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-2-1-6-2-10 1Z"/></svg></span>
-          <span class="map-name">Lexicon</span><span class="map-description">Shared vocabulary</span>
-        </a>
-        <a class="map-node tool" data-map-node="ontology" data-product="Semantics" href="/en/product/semantics" style="--x:25.000%;--y:53.947%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#semantics"/></svg></span>
-          <span class="map-name">Ontology</span><span class="map-description">Ontology browsing</span>
-        </a>
-        <a class="map-node tool" data-map-node="semantics" data-product="Semantics" href="/en/product/semantics" style="--x:68.333%;--y:53.947%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#semantics"/></svg></span>
-          <span class="map-name">Semantics</span><span class="map-description">Machine meaning</span>
-        </a>
-        <a class="map-node tool" data-map-node="relay" data-product="Relay" href="/en/product/relay" style="--x:46.667%;--y:80.263%">
-          <span class="map-symbol"><img src="/brand/icons/relay.svg" alt=""></span>
-          <span class="map-name">Relay</span><span class="map-description">Enterprise events</span>
-        </a>
-        <a class="map-node satellite" data-map-node="audit" data-product="Chronicle" href="/en/product/chronicle" style="--x:53.889%;--y:10.526%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#chronicle"/></svg></span>
-          <span class="map-name">Audit</span><span class="map-description">Immutable evidence</span>
-        </a>
-        <a class="map-node satellite" data-map-node="gateway" data-product="Gateway" href="/en/product/gateway" style="--x:72.222%;--y:9.211%">
-          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#gateway"/></svg></span>
-          <span class="map-name">Gateway</span><span class="map-description">Open integration</span>
-        </a>
-        <a class="map-node satellite map-product" data-map-node="studio" data-product="Studio" href="/en/product/studio" style="--x:90.000%;--y:12.500%">
-          <span class="map-symbol"><img src="/brand/icons/studio.svg" alt=""></span>
-          <span class="map-name">Studio</span><span class="map-description">Node workspace</span>
-        </a>
-        <a class="map-node satellite" data-map-node="graph" data-product="Graph" href="/en/product/graph" style="--x:90.556%;--y:32.237%">
-          <span class="map-symbol"><img src="/brand/icons/graph.svg" alt=""></span>
-          <span class="map-name">Graph</span><span class="map-description">Connected topology</span>
-        </a>
-        <a class="map-node satellite" data-map-node="registry" data-product="Registry" href="/en/product/registry" style="--x:90.000%;--y:49.342%">
-          <span class="map-symbol"><img src="/brand/icons/registry.svg" alt=""></span>
-          <span class="map-name">Registry</span><span class="map-description">Discovery &amp; authority</span>
+        <a class="suite-row" data-product="Ontology" href="product/ontology">
+          <svg aria-hidden="true"><use href="/icons.svg#semantics"/></svg>
+          <div><h3 data-i18n-ignore>Ontology</h3><span>Model relationships</span></div>
+          <p>Describe how concepts relate and map them to object types in the registries that use them.</p><i aria-hidden="true">↗</i>
         </a>
       </div>
-      <div class="map-footer"><span><i class="legend-node"></i>Product</span><span><i class="legend-edge"></i>Semantic relation</span><span><i class="legend-pulse"></i>Live data flow</span></div>
+    </section>
+    <section class="example" id="example">
+      <div class="wrap chapter split">
+        <div>
+          <p class="eyebrow">A registry example</p>
+          <h2>One postcode changes. Who needs to know?</h2>
+          <p>A resident spots a mistake in a letter. The address appears in several systems, but only one registry maintains the official postcode.</p>
+          <a class="inline-link" href="architecture.html">See the architecture <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="change">
+          <div class="record-head"><strong>Address registry</strong><code>BAG / DEMO-012</code></div>
+          <div class="delta"><span>Postcode</span><del>1234 AB</del><span aria-hidden="true">→</span><ins>1234 AC</ins></div>
+          <ol class="sequence">
+            <li><h3>Identify the source in Nexus</h3><p>Follow the link from the population register to the address register. Check which team can correct the postcode.</p></li>
+            <li><h3>Review the change in Studio</h3><p>The address steward checks the identifier and edits the postcode. Node validates the change and records a new version.</p></li>
+            <li><h3>Verify the result</h3><p>Compare the two versions and check the audit entry. Applications can retrieve the corrected address through the same API.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="wrap chapter">
+      <p class="eyebrow">Use cases</p>
+      <h2>Decisions across domains</h2>
+      <div class="cases">
+        <article><svg aria-hidden="true"><use href="/icons.svg#nexus"/></svg><h3>Public registries</h3><p>A municipality needs to know which buildings stand on a parcel. Connect cadastral objects to building records while preserving each registry’s identifiers.</p><a class="inline-link" href="/demo">Explore ten registries <span aria-hidden="true">↗</span></a></article>
+        <article><svg aria-hidden="true"><use href="/icons.svg#semantics"/></svg><h3>Business definitions</h3><p>Finance and sales both use “customer”. Document whether each team means a legal entity, a billing account or a contact, then link each term to its model.</p><a class="inline-link" href="product/lexicon">Explore Lexicon <span aria-hidden="true">→</span></a></article>
+        <article><svg aria-hidden="true"><use href="/icons.svg#gateway"/></svg><h3>Application integration</h3><p>Before connecting a new supplier portal, inspect the published schema for required fields and stable identifiers. Test the request against fictional records.</p><a class="inline-link" href="standards.html">Review the standards <span aria-hidden="true">→</span></a></article>
+      </div>
+    </section>
+    <section class="wrap chapter split questions">
+      <div><p class="eyebrow">Frequently asked questions</p><h2>Planning a first deployment</h2></div>
+      <div>
+        <details open><summary>Can we start with a single domain?</summary><p>Yes. Start with one Node and use Studio to manage its records. Add Nexus when teams need to search several Nodes or inspect dependencies between them.</p></details>
+        <details><summary>Does Nexus store a second copy of the data?</summary><p>Nexus queries the configured Nodes and combines their results for the current view. Each Node keeps its own records, access rules and history.</p></details>
+        <details><summary>How do teams handle conflicting edits?</summary><p>Studio sends the record version with an update. If another user has saved a newer version, the Node rejects the stale edit. Review the latest values before trying again.</p></details>
+        <details><summary>What can I try in the demo?</summary><p>Browse ten Dutch registry models, edit fictional records or run a sample API request. Each product opens with its own data. Switching products or reloading clears your edits.</p></details>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="wrap"><h2>Explore the products firsthand.</h2><p>Five interfaces, ten registry models and fictional data. No sign-in required.</p>
+        <div class="actions"><a class="primary" href="/demo">Open the demo <span aria-hidden="true">↗</span></a><a class="secondary" href="documentation.html">Read the documentation</a></div>
+      </div>
     </section>
   </main>
   <script src="home.js"></script>
-</body></html>
+</body>
+</html>

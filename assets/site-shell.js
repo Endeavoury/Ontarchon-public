@@ -7,8 +7,24 @@
   if(main){main.id=main.id||'main-content';main.tabIndex=-1;const skip=document.createElement('a');skip.className='skip-link';skip.href=`#${main.id}`;skip.textContent='Skip to main content';document.body.prepend(skip)}
   document.querySelectorAll('.brand-mark').forEach(mark=>mark.setAttribute('aria-hidden','true'));
   document.querySelectorAll('.brand').forEach(brand=>brand.href=root);
-  document.querySelectorAll('footer a').forEach(link=>{const href=link.getAttribute('href')||'';if(href.includes('products'))link.href=root+'products.html';else if(!href.startsWith('mailto:'))link.href=root});
-  document.querySelectorAll('footer').forEach(footer=>{if(footer.querySelector('kanonis-status-badge'))return;const badge=document.createElement('kanonis-status-badge');badge.setAttribute('tone','success');badge.textContent='Shared design system';footer.insertBefore(badge,footer.lastElementChild)});
+  const footer = document.createElement('footer');
+  footer.innerHTML = `<div class="wrap foot-content">
+    <a class="brand" href="${root}"><span class="brand-mark" aria-hidden="true">O</span><b>ONTARCHON</b></a>
+    <div><strong>Products</strong>
+      ${['Nexus','Studio','Node','Lexicon','Ontology'].map(name =>
+        `<a href="${root}product/${name.toLowerCase()}/" data-i18n-ignore>${name}</a>`).join('')}
+    </div>
+    <div><strong>Platform</strong>
+      <a href="${root}platform.html">Platform</a><a href="${root}products.html">Products</a>
+      <a href="${root}architecture.html">Architecture</a><a href="${root}standards.html">Standards</a>
+    </div>
+    <div><strong>Documentation</strong>
+      <a href="${root}documentation.html">Product guide</a>
+      <a href="${root}#example">A registry example</a>
+      <a href="${siteRoot}demo/">Open the demo</a>
+    </div>
+  </div>`;
+  document.body.append(footer);
   if(header){const nav=header.querySelector('nav');if(nav){nav.id='primary-navigation';nav.setAttribute('aria-label','Primary navigation');}const existing=header.querySelector('.menu');const button=document.createElement('kanonis-icon-button');button.className='menu';button.setAttribute('label',existing?.getAttribute('aria-label')||'Open menu');button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','primary-navigation');button.innerHTML='<kanonis-icon name="menu"></kanonis-icon>';existing?.replaceWith(button);if(!existing)header.appendChild(button)}
-  {const motion=document.createElement('button');motion.className='motion-toggle';motion.type='button';motion.setAttribute('aria-pressed','false');motion.textContent='Pause animation';motion.addEventListener('click',()=>{const paused=document.body.classList.toggle('motion-paused');motion.setAttribute('aria-pressed',String(paused));motion.textContent=paused?'Play animation':'Pause animation';document.dispatchEvent(new CustomEvent('ontarchon:motion',{detail:{paused}}));if(window.ONTARCHON_TRANSLATE)window.ONTARCHON_TRANSLATE(motion)});document.body.appendChild(motion)}
+  {const motion=document.createElement('button');motion.className='motion-toggle';motion.type='button';motion.setAttribute('aria-pressed','false');motion.textContent='Pause animation';motion.addEventListener('click',()=>{const paused=document.body.classList.toggle('motion-paused');motion.setAttribute('aria-pressed',String(paused));motion.textContent=paused?'Play animation':'Pause animation';document.dispatchEvent(new CustomEvent('ontarchon:motion',{detail:{paused}}));if(window.ONTARCHON_TRANSLATE)window.ONTARCHON_TRANSLATE(motion)});footer.querySelector('.foot-content > div:last-child').append(motion)}
 })();

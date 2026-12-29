@@ -52,7 +52,7 @@ jobs:
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" ||
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
               --title "Ontarchon website $TAG" \
-              --notes "Explore the interactive product map, architecture, standards and product guides in English and Dutch at https://endeavoury.github.io/Ontarchon-public/."
+              --notes "Explore the English and Dutch site at https://ontarchon.com/ and try all five products with fictional data at https://ontarchon.com/demo/."
   deploy:
     needs: [build, release]
     if: always() && needs.build.result == 'success' && (needs.release.result == 'success' || needs.release.result == 'skipped')

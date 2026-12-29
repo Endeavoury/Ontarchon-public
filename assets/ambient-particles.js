@@ -6,7 +6,7 @@
     hero = document.createElement('div');
     hero.className = 'site-background';
     hero.setAttribute('aria-hidden', 'true');
-    hero.innerHTML = '<canvas id="intelligence-canvas"></canvas><div class="graph-grid"></div><div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>';
+    hero.innerHTML = '<canvas id="intelligence-canvas"></canvas>';
     document.body.prepend(hero);
     canvas = hero.querySelector('canvas');
   }
@@ -32,11 +32,11 @@
       if (point.y < 0 || point.y > height) point.vy *= -1;
       const pointerDistance = Math.hypot(point.x - pointer.x, point.y - pointer.y);
       if (pointerDistance < 150) { point.x += (point.x - pointer.x) * .002; point.y += (point.y - pointer.y) * .002; }
-      context.beginPath(); context.arc(point.x, point.y, point.r, 0, Math.PI * 2); context.fillStyle = point.r > 2 ? '#71f2df' : '#68d9cb5c'; context.fill();
+      context.beginPath(); context.arc(point.x, point.y, point.r, 0, Math.PI * 2); context.fillStyle = point.r > 2 ? '#92baff' : '#81aaff70'; context.fill();
     }
     for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) {
       const distance = Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y);
-      if (distance < 125) { context.beginPath(); context.moveTo(points[i].x, points[i].y); context.lineTo(points[j].x, points[j].y); context.strokeStyle = `rgba(72,211,193,${(1-distance/125)*.3})`; context.stroke(); }
+      if (distance < 125) { context.beginPath(); context.moveTo(points[i].x, points[i].y); context.lineTo(points[j].x, points[j].y); context.strokeStyle = `rgba(100,155,255,${(1-distance/125)*.3})`; context.stroke(); }
     }
     requestAnimationFrame(frame);
   }

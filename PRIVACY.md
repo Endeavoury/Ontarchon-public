@@ -10,6 +10,10 @@ The language switch changes the URL. Bookmark a specific language URL to return 
 
 The background effect uses pointer position to move particles within the page. The website has no account sign-in, contact form or dedicated analytics script.
 
+## Interactive demos
+
+The demos run in the current page with sample data. Reloading or leaving the page discards edits. Language and display preferences may persist in browser storage. Use fictional examples only. Exported files remain on your device.
+
 ## Hosting and participation
 
 GitHub Pages serves the files. A page request reaches the hosting provider, which can receive network and browser information. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).

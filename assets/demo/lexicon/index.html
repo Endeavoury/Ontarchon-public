@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="nl">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13243a">
+  <title>Ontarchon Lexicon</title>
+  <link rel="icon" href="ontarchon-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared-design-tokens.css">
+  <link rel="stylesheet" href="../shared-design-system.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="../shared-design-system.js">
+</script>
+<link rel="stylesheet" href="../demo.css"></head>
+<body><nav id="demo-bar" aria-label="Product demos"><strong>DEMO</strong><a href="../nexus/">Nexus</a><a href="../studio/">Studio</a><a href="../lexicon/" aria-current="page">Lexicon</a><a href="../ontology/">Ontology</a><a href="../node/">Node</a><span>Fictional data · Changes reset on reload</span><button id="demo-reset">Reset</button></nav>
+  <a class="skip-link" href="#main-workspace">Ga naar werkruimte</a>
+  <kanonis-app-shell content-mode="pane">
+    <kanonis-sidebar slot="sidebar" label="Primaire navigatie">
+      <a slot="brand" href="./" class="brand">
+<img class="brand-mark" src="ontarchon-mark.svg" alt="">
+<span>
+<strong>Ontarchon</strong>
+<small>Lexicon</small>
+</span>
+</a>
+      <kanonis-sidebar-item id="nexus-link">
+<kanonis-icon slot="icon" name="home">
+</kanonis-icon>Landscape</kanonis-sidebar-item>
+      <kanonis-sidebar-item id="audit-link">
+<kanonis-icon slot="icon" name="history">
+</kanonis-icon>Audit</kanonis-sidebar-item>
+      <kanonis-sidebar-item active>
+<kanonis-icon slot="icon" name="book">
+</kanonis-icon>Lexicon · MIM 1</kanonis-sidebar-item>
+      <kanonis-sidebar-item id="ontology-link">
+<kanonis-icon slot="icon" name="network">
+</kanonis-icon>Ontology · MIM 2</kanonis-sidebar-item>
+      <div class="sidebar-section">
+<span>Begrippenkaders</span>
+<kanonis-icon-button id="new-scheme" label="Nieuw vocabulaire">
+<kanonis-icon name="plus">
+</kanonis-icon>
+</kanonis-icon-button>
+</div>
+      <kanonis-sidebar-item href="schemes.json">
+<kanonis-icon slot="icon" name="code">
+</kanonis-icon>API-catalogus</kanonis-sidebar-item>
+<kanonis-search-input id="global-search" label="Zoek in alle vocabularia" placeholder="Begrip, synoniem, code…">
+</kanonis-search-input>
+      <div id="global-results" hidden>
+</div>
+      <kanonis-tree id="scheme-list" label="Begrippenkaders">
+</kanonis-tree>
+      <kanonis-status-badge slot="footer" tone="success" id="api-status">Lexicon API verbinden…</kanonis-status-badge>
+    </kanonis-sidebar>
+<header slot="header" class="topbar">
+<div class="workspace-title">
+<span class="eyebrow">Ontarchon Lexicon</span>
+<strong>Enterprise-begrippenbeheer</strong>
+</div>
+<div class="topbar-actions">
+<span class="status" id="status" role="status" aria-live="polite">Verbinden…</span>
+<kanonis-theme-toggle theme="dark" storage-key="ontarchon-theme">
+</kanonis-theme-toggle>
+<kanonis-button variant="secondary" size="small" id="token-button"><kanonis-icon slot="prefix" name="sign-in"></kanonis-icon>Admin toegang</kanonis-button>
+</div>
+</header>
+    <kanonis-pane-group aria-label="Lexicon workspace">
+      <kanonis-pane position="center">
+        <kanonis-pane-content scrollable>
+    <main id="main-workspace" class="page" tabindex="-1">
+      <kanonis-breadcrumbs>
+<kanonis-breadcrumb href="./">Lexicon</kanonis-breadcrumb>
+<kanonis-breadcrumb current>Vocabularia</kanonis-breadcrumb>
+</kanonis-breadcrumbs>
+      <section id="empty" class="empty">
+<kanonis-empty-state heading="Nog geen begrippenkader" description="Maak een begrippenkader om NL-SBB- en SKOS-begrippen te beheren.">
+<kanonis-button id="empty-create">Begrippenkader maken</kanonis-button>
+</kanonis-empty-state>
+</section>
+      <section id="workspace" hidden>
+        <kanonis-page-header id="scheme-header" eyebrow="Ontarchon Lexicon · NL-SBB / SKOS">
+<kanonis-inline slot="actions" justify="end">
+<kanonis-button variant="secondary" id="edit-scheme">Kader wijzigen</kanonis-button>
+<kanonis-button id="new-concept">
+<kanonis-icon name="plus">
+</kanonis-icon>Nieuw begrip</kanonis-button>
+</kanonis-inline>
+</kanonis-page-header>
+        <kanonis-card padding="compact" class="scheme-toolbar">
+<kanonis-inline justify="between">
+<kanonis-inline class="toolbar-group">
+<span class="toolbar-label">Publiceren</span>
+<kanonis-button variant="ghost" size="small" class="export" data-format="text/turtle" data-extension="ttl">Turtle</kanonis-button>
+<kanonis-button variant="ghost" size="small" class="export" data-format="application/ld+json" data-extension="jsonld">JSON-LD</kanonis-button>
+<kanonis-button variant="ghost" size="small" class="export" data-format="application/rdf+xml" data-extension="rdf">RDF/XML</kanonis-button>
+</kanonis-inline>
+<kanonis-inline class="toolbar-group" justify="end">
+<kanonis-button variant="ghost" size="small" id="validate-scheme"><kanonis-icon name="check"></kanonis-icon>Kwaliteit</kanonis-button>
+<kanonis-button variant="ghost" size="small" id="clone-scheme">Dupliceren</kanonis-button>
+<kanonis-button variant="ghost" size="small" id="manage-collections">Collecties</kanonis-button>
+</kanonis-inline>
+</kanonis-inline>
+</kanonis-card>
+        <kanonis-kpi-grid columns="6" class="metrics">
+<kanonis-metric label="Begrippen" id="concept-count" value="0" tone="accent">
+</kanonis-metric>
+<kanonis-metric label="Collecties" id="collection-count" value="0">
+</kanonis-metric>
+<kanonis-metric label="Topbegrippen" id="top-count" value="0">
+</kanonis-metric>
+<kanonis-metric label="Talen" id="language-count" value="0">
+</kanonis-metric>
+<kanonis-metric label="Relaties" id="relation-count" value="0">
+</kanonis-metric>
+<kanonis-metric label="Publicatie" id="publication-metric" value="—">
+</kanonis-metric>
+</kanonis-kpi-grid>
+        <div class="content-grid">
+          <kanonis-card class="concept-browser">
+<kanonis-search-input id="search" label="Zoeken in dit vocabulaire" placeholder="Term, definitie of code">
+</kanonis-search-input>
+<kanonis-button-group class="view-switch" label="Weergave">
+<kanonis-button variant="secondary" class="active" id="list-view">A–Z</kanonis-button>
+<kanonis-button variant="secondary" id="tree-view">Hiërarchie</kanonis-button>
+</kanonis-button-group>
+<kanonis-tree id="concept-list" label="Begrippen">
+</kanonis-tree>
+<kanonis-tree id="hierarchy" label="Begrippenhiërarchie" hidden>
+</kanonis-tree>
+</kanonis-card>
+          <kanonis-panel id="concept-detail">
+<kanonis-empty-state heading="Selecteer een begrip" description="Bekijk en beheer de betekenis, URI en semantische relaties.">
+</kanonis-empty-state>
+</kanonis-panel>
+        </div>
+      </section>
+    </main>
+        </kanonis-pane-content>
+      </kanonis-pane>
+    </kanonis-pane-group>
+  </kanonis-app-shell>
+
+<kanonis-dialog id="scheme-dialog" heading="Vocabulaire" description="Beheer de publicatiegegevens van het NL-SBB-begrippenkader.">
+<form id="scheme-form">
+<div class="form-feedback" role="alert" hidden></div>
+<div class="form-grid">
+<label>ID<input name="id" required pattern="[a-z0-9-]+">
+</label>
+<label>Naam<input name="naam" required>
+</label>
+<label class="wide">Stabiele URI<input name="uri" required type="url">
+</label>
+<label>Taal<input name="taal" required value="nl">
+</label>
+<label>Type<select name="type">
+<option value="begrippenlijst">Begrippenlijst</option>
+<option value="taxonomie">Taxonomie</option>
+<option value="thesaurus">Thesaurus</option>
+<option value="classificatie">Classificatie</option>
+</select>
+</label>
+<label>Versie<input name="versie" placeholder="1.0.0">
+</label>
+<label>Status<select name="status">
+<option value="concept">Concept</option>
+<option value="review">In review</option>
+<option value="gepubliceerd">Gepubliceerd</option>
+<option value="vervallen">Vervallen</option>
+</select>
+</label>
+<label>Uitgever<input name="uitgever">
+</label>
+<label>Licentie-URI<input name="licentie" type="url">
+</label>
+<label class="wide">Contact<input name="contact">
+</label>
+<label class="wide">Beschrijving<textarea name="beschrijving" required>
+</textarea>
+</label>
+</div>
+<div class="dialog-actions">
+<kanonis-button type="button" variant="danger" id="delete-scheme">Verwijderen</kanonis-button>
+<kanonis-button type="button" variant="secondary" id="import-scheme">JSON importeren</kanonis-button>
+<input id="import-file" type="file" accept="application/json,.json" hidden>
+<span>
+</span>
+<kanonis-button type="button" variant="secondary" class="close">Annuleren</kanonis-button>
+<kanonis-button type="submit">Opslaan</kanonis-button>
+</div>
+</form>
+</kanonis-dialog>
+
+<kanonis-dialog id="concept-dialog" heading="Begrip" description="Beheer betekenis, herkomst, labels en semantische relaties.">
+<form id="concept-form">
+<div class="form-feedback" role="alert" hidden></div>
+<div class="form-grid">
+<label>ID<input name="id" required pattern="[a-z0-9-]+">
+</label>
+<label>Code<input name="code" required>
+</label>
+<label class="wide">Voorkeursterm<input name="voorkeursterm" required>
+</label>
+<label class="wide">Stabiele URI<input name="uri" required type="url">
+</label>
+<label>Taal<input name="taal" required>
+</label>
+<label>Status<select name="status">
+<option value="concept">Concept</option>
+<option value="review">In review</option>
+<option value="gepubliceerd">Gepubliceerd</option>
+<option value="vervallen">Vervallen</option>
+</select>
+</label>
+<label class="wide">Bron-URI<input name="heeftBron" type="url">
+</label>
+<label class="wide">Definitie<textarea name="definitie" required>
+</textarea>
+</label>
+<label class="wide">Uitleg (B1)<textarea name="uitleg">
+</textarea>
+</label>
+<label class="wide">Toelichting / scope note<textarea name="toelichting">
+</textarea>
+</label>
+<label class="wide">Redactionele notitie<textarea name="redactioneleNotitie">
+</textarea>
+</label>
+<label class="wide">Geschiedenisnotitie<textarea name="geschiedenisNotitie">
+</textarea>
+</label>
+<label class="wide">Alternatieve termen <small>(één per regel)</small>
+<textarea name="alternatieveTermen">
+</textarea>
+</label>
+<label class="wide">Vertalingen <small>(taal | voorkeursterm | definitie | synoniem; synoniem)</small>
+<textarea name="vertalingen">
+</textarea>
+</label>
+<label class="wide">Bovenliggende begrip-URI's <small>(één per regel)</small>
+<textarea name="bovenliggendeBegrippen">
+</textarea>
+</label>
+<label class="wide">Semantische relaties <small>(predicate | doel-URI | extern, één per regel)</small>
+<textarea name="semantischeRelaties">
+</textarea>
+</label>
+<label class="wide">Harmonisatierelaties <small>(type | doel-URI, één per regel)</small>
+<textarea name="harmonisatierelaties">
+</textarea>
+</label>
+</div>
+<div class="dialog-actions">
+<kanonis-button type="button" variant="danger" id="delete-concept">Verwijderen</kanonis-button>
+<span>
+</span>
+<kanonis-button type="button" variant="secondary" class="close">Annuleren</kanonis-button>
+<kanonis-button type="submit">Opslaan</kanonis-button>
+</div>
+</form>
+</kanonis-dialog>
+  <kanonis-dialog id="collection-dialog" heading="Collecties beheren" description="Groepeer begrippen zonder de conceptuele hiërarchie te wijzigen.">
+<form id="collection-form">
+<div class="form-feedback" role="alert" hidden></div>
+<div class="form-grid">
+<label class="wide">Bestaande collectie<select id="collection-selector">
+<option value="">Nieuwe collectie</option>
+</select>
+</label>
+<label>ID<input name="id" required pattern="[a-z0-9-]+">
+</label>
+<label>Label<input name="label" required>
+</label>
+<label class="wide">Stabiele URI<input name="uri" required type="url">
+</label>
+<label>Taal<input name="taal" required>
+</label>
+<label class="wide">Beschrijving<textarea name="beschrijving">
+</textarea>
+</label>
+<label class="wide">Leden <small>(begrip-URI, één per regel)</small>
+<textarea name="leden">
+</textarea>
+</label>
+</div>
+<div class="dialog-actions">
+<kanonis-button type="button" variant="danger" id="delete-collection">Verwijderen</kanonis-button>
+<span>
+</span>
+<kanonis-button type="button" variant="secondary" class="close">Sluiten</kanonis-button>
+<kanonis-button type="submit">Opslaan</kanonis-button>
+</div>
+</form>
+</kanonis-dialog>
+  <kanonis-dialog id="validation-dialog" heading="Kwaliteitscontrole" description="Resultaten van de validatie van dit begrippenkader.">
+    <div id="validation-result" aria-live="polite"></div>
+    <div class="dialog-actions"><span></span><kanonis-button type="button" variant="secondary" class="close">Sluiten</kanonis-button></div>
+  </kanonis-dialog>
+  <kanonis-dialog id="clone-dialog" heading="Vocabulaire dupliceren" description="Maak een onafhankelijke kopie met een nieuwe identiteit.">
+    <form id="clone-form">
+      <div class="form-feedback" role="alert" hidden></div>
+      <div class="form-grid">
+        <label>ID<input name="id" required pattern="[a-z0-9-]+"></label>
+        <label>Naam<input name="naam" required></label>
+        <label class="wide">Stabiele URI<input name="uri" required type="url"></label>
+      </div>
+      <div class="dialog-actions"><span></span><kanonis-button type="button" variant="secondary" class="close">Annuleren</kanonis-button><kanonis-button type="submit">Dupliceren</kanonis-button></div>
+    </form>
+  </kanonis-dialog>
+  <kanonis-dialog id="token-dialog" heading="Admin toegang" description="Voer een geldig schrijftoken in. Het token blijft alleen in deze browser opgeslagen en wordt met schrijfverzoeken meegestuurd.">
+    <form id="token-form">
+      <div class="form-grid"><label class="wide">X-Lexicon-Write-Token<input name="token" type="password" autocomplete="off"><small>Laat leeg om het opgeslagen token te verwijderen.</small></label></div>
+      <div class="dialog-actions"><span></span><kanonis-button type="button" variant="secondary" class="close">Annuleren</kanonis-button><kanonis-button type="submit">Opslaan</kanonis-button></div>
+    </form>
+  </kanonis-dialog>
+  <kanonis-dialog id="confirm-dialog" heading="Actie bevestigen" description="Deze actie kan niet ongedaan worden gemaakt.">
+    <p id="confirm-message"></p>
+    <div class="dialog-actions"><span></span><kanonis-button type="button" variant="secondary" id="confirm-cancel">Annuleren</kanonis-button><kanonis-button type="button" variant="danger" id="confirm-action">Verwijderen</kanonis-button></div>
+  </kanonis-dialog>
+  <script src="../runtime-config.js">
+</script>
+  <script src="app.js">
+</script>
+</body>
+</html>

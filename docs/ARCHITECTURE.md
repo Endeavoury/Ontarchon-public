@@ -13,7 +13,9 @@ The site has two stages. Node.js writes a directory of static files. The browser
 | `/nl/products.html` | [Product catalogue](../templates/products.html) |
 | `/en/product/relay/` | [Detail template](../templates/product.html) and [product data](../assets/product.js) |
 
-Each language has seven general pages and thirteen product routes. Each product directory contains an `index.html` so direct navigation works on a static server.
+Each language has seven general pages and fourteen product and capability routes. Each product directory contains an `index.html` so direct navigation works on a static server.
+
+The five standalone browser interfaces and their third-party notices are hosted under `assets/demo/`. Their local request handler reads fictional records in memory. The static server serves each app at its own directory URL. Angular navigation uses hash routes.
 
 ## Browser behavior
 

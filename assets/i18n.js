@@ -22,7 +22,7 @@
       new MutationObserver(mutations=>{for(const mutation of mutations)for(const node of mutation.addedNodes){if(node.nodeType===Node.ELEMENT_NODE)translate(node);else if(node.nodeType===Node.TEXT_NODE&&node.parentElement)translate(node.parentElement)}}).observe(document.body,{childList:true,subtree:true});
       window.ONTARCHON_TRANSLATE=translate; document.dispatchEvent(new CustomEvent('ontarchon:i18n-ready',{detail:{language}}));
     };
-    document.body?start():document.addEventListener('DOMContentLoaded',start,{once:true});
+    document.readyState!=='loading'?start():document.addEventListener('DOMContentLoaded',start,{once:true});
   });
   document.head.appendChild(script);
 })();

@@ -2,7 +2,12 @@
 
 This log covers the public website and its repository documentation. See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for tagged snapshots.
 
-## Unreleased
+## [v1.1.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.1.0) · 2026-12-29
+
+- Introduce the full-screen dark homepage, a registry walkthrough and practical guides in English and Dutch.
+- Add the Ontology guide and move the interactive map to Architecture.
+- Publish five browser demos with ten registry models, fictional records and temporary edits at [ontarchon.com/demo/](https://ontarchon.com/demo/).
+
 
 - Expanded setup, contribution, accessibility, privacy, security and publishing guidance.
 - Added issue and pull request templates for website changes.

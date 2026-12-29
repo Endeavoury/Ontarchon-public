@@ -1,0 +1,510 @@
+{
+  "id": "stelsel-basisregistraties-conceptueel",
+  "naam": "Ontarchon Ontology · Stelsel van Basisregistraties",
+  "versie": "Stelselplaat gegevens 2020",
+  "mimLaag": 2,
+  "beschrijving": "Conceptueel informatiemodel afgeleid van de Stelselplaat gegevens. Het beschrijft de structuur van relevante informatie met informatieobjecten, kenmerken en relaties, en maakt de vertaling naar de logische en fysieke Node-modellen op laag 3 en 4 expliciet.",
+  "klassen": [
+    {
+      "id": "persoon",
+      "label": "Persoon",
+      "definitie": "Natuurlijk persoon die in het stelsel wordt geregistreerd.",
+      "uri": "https://ontology.ontarchon.local/id/Persoon"
+    },
+    {
+      "id": "bedrijf",
+      "label": "Bedrijf",
+      "definitie": "Organisatie die activiteiten uitvoert en in het Handelsregister voorkomt.",
+      "uri": "https://ontology.ontarchon.local/id/Bedrijf"
+    },
+    {
+      "id": "vestiging",
+      "label": "Vestiging",
+      "definitie": "Locatie waar een bedrijf is gevestigd.",
+      "uri": "https://ontology.ontarchon.local/id/Vestiging"
+    },
+    {
+      "id": "adres",
+      "label": "Adres",
+      "definitie": "Aanduiding van de ligging van een adresseerbaar object.",
+      "uri": "https://ontology.ontarchon.local/id/Adres"
+    },
+    {
+      "id": "verblijfsobject",
+      "label": "Verblijfsobject",
+      "definitie": "Binnen een pand gelegen eenheid met een eigen toegang.",
+      "uri": "https://ontology.ontarchon.local/id/Verblijfsobject",
+      "bovenliggend": "onroerende-zaak"
+    },
+    {
+      "id": "pand",
+      "label": "Pand",
+      "definitie": "Kleinste bouwkundige eenheid die duurzaam met de aarde is verbonden.",
+      "uri": "https://ontology.ontarchon.local/id/Pand",
+      "bovenliggend": "onroerende-zaak"
+    },
+    {
+      "id": "perceel",
+      "label": "Perceel",
+      "definitie": "Kadastraal aangeduid begrensd deel van het aardoppervlak.",
+      "uri": "https://ontology.ontarchon.local/id/Perceel",
+      "bovenliggend": "onroerende-zaak"
+    },
+    {
+      "id": "onroerende-zaak",
+      "label": "Onroerende zaak",
+      "definitie": "Zaak die duurzaam met de grond is verenigd of grond zelf.",
+      "uri": "https://ontology.ontarchon.local/id/OnroerendeZaak"
+    },
+    {
+      "id": "woz-object",
+      "label": "WOZ-object",
+      "definitie": "Voor de Wet WOZ afgebakend object.",
+      "uri": "https://ontology.ontarchon.local/id/WOZObject",
+      "bovenliggend": "onroerende-zaak"
+    },
+    {
+      "id": "woz-waarde",
+      "label": "WOZ-waarde",
+      "definitie": "Vastgestelde waarde van een WOZ-object.",
+      "uri": "https://ontology.ontarchon.local/id/WOZWaarde"
+    },
+    {
+      "id": "voertuig",
+      "label": "Voertuig",
+      "definitie": "Kentekenplichtig vervoermiddel.",
+      "uri": "https://ontology.ontarchon.local/id/Voertuig"
+    },
+    {
+      "id": "inkomen",
+      "label": "Inkomen",
+      "definitie": "Vastgesteld inkomensgegeven.",
+      "uri": "https://ontology.ontarchon.local/id/Inkomen"
+    },
+    {
+      "id": "geo-object",
+      "label": "Geo-object",
+      "definitie": "Object met geografische ligging en geometrie.",
+      "uri": "https://ontology.ontarchon.local/id/GeoObject"
+    },
+    {
+      "id": "weg",
+      "label": "Weg",
+      "definitie": "Topografische verbinding voor verkeer.",
+      "uri": "https://ontology.ontarchon.local/id/Weg",
+      "bovenliggend": "geo-object"
+    },
+    {
+      "id": "water",
+      "label": "Water",
+      "definitie": "Topografisch wateroppervlak of waterloop.",
+      "uri": "https://ontology.ontarchon.local/id/Water",
+      "bovenliggend": "geo-object"
+    },
+    {
+      "id": "terrein",
+      "label": "Terrein",
+      "definitie": "Functioneel ingericht deel van het aardoppervlak.",
+      "uri": "https://ontology.ontarchon.local/id/Terrein",
+      "bovenliggend": "geo-object"
+    },
+    {
+      "id": "ondergrond",
+      "label": "Ondergrond",
+      "definitie": "Bodem en diepere aardlagen onder het maaiveld.",
+      "uri": "https://ontology.ontarchon.local/id/Ondergrond"
+    }
+  ],
+  "kenmerken": [
+    {
+      "id": "persoon-naam",
+      "label": "naam",
+      "informatieobject": "persoon",
+      "type": "Tekst",
+      "kardinaliteit": "1",
+      "definitie": "Naam waaronder een persoon bekend is."
+    },
+    {
+      "id": "persoon-geboortedatum",
+      "label": "geboortedatum",
+      "informatieobject": "persoon",
+      "type": "Datum",
+      "kardinaliteit": "0..1",
+      "definitie": "Datum waarop een persoon is geboren."
+    },
+    {
+      "id": "bedrijf-handelsnaam",
+      "label": "handelsnaam",
+      "informatieobject": "bedrijf",
+      "type": "Tekst",
+      "kardinaliteit": "1",
+      "definitie": "Naam waaronder een bedrijf handelt."
+    },
+    {
+      "id": "bedrijf-rechtsvorm",
+      "label": "rechtsvorm",
+      "informatieobject": "bedrijf",
+      "type": "Code",
+      "kardinaliteit": "0..1",
+      "definitie": "Juridische vorm van een bedrijf."
+    },
+    {
+      "id": "adres-huisnummer",
+      "label": "huisnummer",
+      "informatieobject": "adres",
+      "type": "Geheel getal",
+      "kardinaliteit": "1",
+      "definitie": "Nummer waarmee een adresseerbaar object wordt aangeduid."
+    },
+    {
+      "id": "adres-postcode",
+      "label": "postcode",
+      "informatieobject": "adres",
+      "type": "Tekst",
+      "kardinaliteit": "0..1",
+      "definitie": "Postcode van een adres."
+    },
+    {
+      "id": "pand-bouwjaar",
+      "label": "bouwjaar",
+      "informatieobject": "pand",
+      "type": "Geheel getal",
+      "kardinaliteit": "0..1",
+      "definitie": "Jaar waarin een pand is gebouwd."
+    },
+    {
+      "id": "pand-status",
+      "label": "status",
+      "informatieobject": "pand",
+      "type": "Code",
+      "kardinaliteit": "0..1",
+      "definitie": "Actuele status van een pand."
+    },
+    {
+      "id": "perceel-oppervlakte",
+      "label": "oppervlakte",
+      "informatieobject": "perceel",
+      "type": "Decimaal getal",
+      "kardinaliteit": "0..1",
+      "definitie": "Oppervlakte van een perceel."
+    },
+    {
+      "id": "woz-waarde-bedrag",
+      "label": "bedrag",
+      "informatieobject": "woz-waarde",
+      "type": "Decimaal getal",
+      "kardinaliteit": "1",
+      "definitie": "Vastgestelde monetaire waarde."
+    },
+    {
+      "id": "woz-waarde-peildatum",
+      "label": "peildatum",
+      "informatieobject": "woz-waarde",
+      "type": "Datum",
+      "kardinaliteit": "0..1",
+      "definitie": "Datum waarop een WOZ-waarde is bepaald."
+    },
+    {
+      "id": "voertuig-merk",
+      "label": "merk",
+      "informatieobject": "voertuig",
+      "type": "Tekst",
+      "kardinaliteit": "0..1",
+      "definitie": "Merk van een voertuig."
+    },
+    {
+      "id": "inkomen-bedrag",
+      "label": "bedrag",
+      "informatieobject": "inkomen",
+      "type": "Decimaal getal",
+      "kardinaliteit": "1",
+      "definitie": "Vastgesteld inkomensbedrag."
+    },
+    {
+      "id": "inkomen-vaststellingsdatum",
+      "label": "vaststellingsdatum",
+      "informatieobject": "inkomen",
+      "type": "Datum",
+      "kardinaliteit": "0..1",
+      "definitie": "Datum waarop een inkomen is vastgesteld."
+    },
+    {
+      "id": "geo-object-geometrie",
+      "label": "geometrie",
+      "informatieobject": "geo-object",
+      "type": "Geometrie",
+      "kardinaliteit": "0..1",
+      "definitie": "Ruimtelijke representatie van een geo-object."
+    },
+    {
+      "id": "ondergrond-diepte",
+      "label": "diepte",
+      "informatieobject": "ondergrond",
+      "type": "Decimaal getal",
+      "kardinaliteit": "0..1",
+      "definitie": "Diepte van een ondergrondonderzoek of -monster."
+    }
+  ],
+  "relaties": [
+    {
+      "id": "persoon-woont-op",
+      "label": "woont op",
+      "predicate": "woontOp",
+      "bron": "persoon",
+      "doel": "adres",
+      "kardinaliteit": "0..* → 1",
+      "definitie": "Een persoon woont op een adres."
+    },
+    {
+      "id": "persoon-functionaris-bedrijf",
+      "label": "is functionaris bij",
+      "predicate": "isFunctionarisBij",
+      "bron": "persoon",
+      "doel": "bedrijf",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een persoon kan als functionaris aan een bedrijf verbonden zijn."
+    },
+    {
+      "id": "bedrijf-vestiging",
+      "label": "heeft vestiging",
+      "predicate": "heeftVestiging",
+      "bron": "bedrijf",
+      "doel": "vestiging",
+      "kardinaliteit": "1 → 0..*",
+      "definitie": "Een bedrijf kan één of meer vestigingen hebben."
+    },
+    {
+      "id": "bedrijf-terrein",
+      "label": "voert activiteiten uit in",
+      "predicate": "voertActiviteitenUitIn",
+      "bron": "bedrijf",
+      "doel": "terrein",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een bedrijf voert activiteiten uit in een terrein."
+    },
+    {
+      "id": "vestiging-gevestigd-op",
+      "label": "is gevestigd op",
+      "predicate": "isGevestigdOp",
+      "bron": "vestiging",
+      "doel": "adres",
+      "kardinaliteit": "0..* → 1",
+      "definitie": "Een vestiging is gevestigd op een adres."
+    },
+    {
+      "id": "verblijfsobject-heeft-adres",
+      "label": "heeft adres",
+      "predicate": "heeftAdres",
+      "bron": "verblijfsobject",
+      "doel": "adres",
+      "kardinaliteit": "0..* → 1",
+      "definitie": "Een verblijfsobject heeft één adres als relevante informatie."
+    },
+    {
+      "id": "verblijfsobject-pand",
+      "label": "is onderdeel van",
+      "predicate": "isOnderdeelVan",
+      "bron": "verblijfsobject",
+      "doel": "pand",
+      "kardinaliteit": "0..* → 1",
+      "definitie": "Een verblijfsobject is onderdeel van een pand."
+    },
+    {
+      "id": "pand-geo-object",
+      "label": "is geo-object",
+      "predicate": "isGeoObject",
+      "bron": "pand",
+      "doel": "geo-object",
+      "kardinaliteit": "0..* → 1",
+      "definitie": "Een pand is ruimtelijk als geo-object vastgelegd."
+    },
+    {
+      "id": "perceel-pand",
+      "label": "bevat",
+      "predicate": "bevat",
+      "bron": "perceel",
+      "doel": "pand",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een perceel kan een pand bevatten."
+    },
+    {
+      "id": "persoon-rechten-vastgoed",
+      "label": "heeft rechten op",
+      "predicate": "heeftRechtenOp",
+      "bron": "persoon",
+      "doel": "onroerende-zaak",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een persoon kan rechten op een onroerende zaak hebben."
+    },
+    {
+      "id": "onroerende-zaak-woz",
+      "label": "heeft WOZ-object",
+      "predicate": "heeftWOZObject",
+      "bron": "onroerende-zaak",
+      "doel": "woz-object",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een onroerende zaak kan als WOZ-object worden afgebakend."
+    },
+    {
+      "id": "woz-object-waarde",
+      "label": "heeft WOZ-waarde",
+      "predicate": "heeftWOZWaarde",
+      "bron": "woz-object",
+      "doel": "woz-waarde",
+      "kardinaliteit": "1 → 1..*",
+      "definitie": "Een WOZ-object heeft vastgestelde waarden."
+    },
+    {
+      "id": "persoon-voertuig",
+      "label": "is eigenaar of houder van",
+      "predicate": "isEigenaarOfHouderVan",
+      "bron": "persoon",
+      "doel": "voertuig",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een persoon kan eigenaar of houder van een voertuig zijn."
+    },
+    {
+      "id": "persoon-inkomen",
+      "label": "heeft inkomen",
+      "predicate": "heeftInkomen",
+      "bron": "persoon",
+      "doel": "inkomen",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een persoon kan inkomensgegevens hebben."
+    },
+    {
+      "id": "geo-object-terrein",
+      "label": "omvat terrein",
+      "predicate": "omvat",
+      "bron": "geo-object",
+      "doel": "terrein",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een geo-object kan terrein omvatten."
+    },
+    {
+      "id": "geo-object-weg",
+      "label": "omvat weg",
+      "predicate": "omvat",
+      "bron": "geo-object",
+      "doel": "weg",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een geo-object kan een weg omvatten."
+    },
+    {
+      "id": "geo-object-water",
+      "label": "omvat water",
+      "predicate": "omvat",
+      "bron": "geo-object",
+      "doel": "water",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "Een geo-object kan water omvatten."
+    },
+    {
+      "id": "ondergrond-geometrie",
+      "label": "bevat geometrie",
+      "predicate": "bevatGeometrie",
+      "bron": "ondergrond",
+      "doel": "geo-object",
+      "kardinaliteit": "0..* → 0..*",
+      "definitie": "De ondergrond wordt ruimtelijk met geo-objecten verbonden."
+    }
+  ],
+  "nodeMappings": [
+    {
+      "conceptId": "persoon",
+      "nodeId": "brp-mdm",
+      "objectType": "Persoon",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "persoon",
+      "nodeId": "hr-mdm",
+      "objectType": "Functionaris",
+      "relatie": "speeltRolIn"
+    },
+    {
+      "conceptId": "bedrijf",
+      "nodeId": "hr-mdm",
+      "objectType": "Onderneming",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "vestiging",
+      "nodeId": "hr-mdm",
+      "objectType": "Vestiging",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "adres",
+      "nodeId": "bag-mdm",
+      "objectType": "Nummeraanduiding",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "verblijfsobject",
+      "nodeId": "bag-mdm",
+      "objectType": "Verblijfsobject",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "pand",
+      "nodeId": "bag-mdm",
+      "objectType": "Pand",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "perceel",
+      "nodeId": "brk-mdm",
+      "objectType": "Perceel",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "woz-object",
+      "nodeId": "woz-mdm",
+      "objectType": "WOZObject",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "woz-waarde",
+      "nodeId": "woz-mdm",
+      "objectType": "Waarde",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "voertuig",
+      "nodeId": "brv-mdm",
+      "objectType": "Voertuig",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "inkomen",
+      "nodeId": "bri-mdm",
+      "objectType": "Inkomensgegeven",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "geo-object",
+      "nodeId": "bgt-mdm",
+      "objectType": "GeoObject",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "weg",
+      "nodeId": "brt-mdm",
+      "objectType": "Wegdeel",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "water",
+      "nodeId": "brt-mdm",
+      "objectType": "Waterdeel",
+      "relatie": "isConceptualisatieVan"
+    },
+    {
+      "conceptId": "ondergrond",
+      "nodeId": "bro-mdm",
+      "objectType": "Booronderzoek",
+      "relatie": "wordtOnderzochtDoor"
+    }
+  ]
+}

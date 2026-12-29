@@ -1,52 +1,38 @@
-:root {
-  --o-bg: var(--kanonis-color-bg-canvas);
-  --o-surface: var(--kanonis-color-bg-surface);
-  --o-surface-raised: var(--kanonis-color-bg-elevated);
-  --o-border: var(--kanonis-color-border-default);
-  --o-border-strong: var(--kanonis-color-border-strong);
-  --o-text: var(--kanonis-color-text-primary);
-  --o-muted: var(--kanonis-color-text-muted);
-  --o-subtle: var(--kanonis-color-text-secondary);
-  --o-accent: var(--kanonis-color-accent-primary);
-  --o-accent-light: var(--kanonis-color-accent-hover);
-  --o-radius: var(--kanonis-radius-md);
+.page-main { padding-block: clamp(52px,6vw,92px); }
+.page-hero { padding-bottom: clamp(40px,5vw,70px); }
+.page-hero h1 { font-size: clamp(2.4rem,5.25vw,4.6rem); max-width: 23ch; }
+.page-hero > p:not(.eyebrow) { font-size: clamp(1.05rem,1.55vw,1.28rem); max-width: 63ch; line-height: 1.65; margin-top: 1.4rem; }
+.page-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; }
+.page-grid > * { min-width: 0; }
+.page-card::part(card), .page-band::part(panel), .icon-tile::part(card) {
+  background: var(--surface);
+  color: var(--ink);
+  height: 100%;
+  border: 1px solid var(--edge);
+  box-shadow: none;
+  border-radius: 12px;
 }
-
-body { font-family: var(--kanonis-font-sans); }
-body:not(.home-body),
-body:not(.home-body) .page-main,
-body:not(.home-body) .docs { color: var(--kanonis-color-text-primary) !important; }
-.site-header:not(.home-header) { min-height: 4.5rem; background: color-mix(in srgb, var(--kanonis-color-bg-surface-subtle) 90%, transparent) !important; border-bottom-color: var(--kanonis-color-border-subtle); }
-.site-header .brand-mark { width: var(--kanonis-control-height-lg); height: var(--kanonis-control-height-lg); border-radius: var(--kanonis-radius-md); }
-.site-header:not(.home-header) .brand,
-.site-header:not(.home-header) nav a { color: var(--kanonis-color-text-secondary); }
-.site-header:not(.home-header) nav a:hover,
-.site-header:not(.home-header) nav a[aria-current='page'] { color: var(--kanonis-color-text-primary) !important; }
-.page-card, .doc-table div, .trust-grid div, .icon-tile { border-color: var(--kanonis-color-border-default) !important; border-radius: var(--kanonis-radius-lg) !important; background: var(--kanonis-gradient-surface) !important; color: var(--kanonis-color-text-primary); box-shadow: var(--kanonis-shadow-panel); }
-.page-card:hover, .icon-tile:hover { border-color: var(--kanonis-color-border-strong) !important; background: var(--kanonis-color-bg-hover) !important; }
-.page-band { border-color: var(--kanonis-color-border-default); border-radius: var(--kanonis-radius-lg) !important; background: var(--kanonis-color-bg-surface-subtle) !important; color: var(--kanonis-color-text-primary); box-shadow: var(--kanonis-shadow-panel); }
-.page-hero p, .docs-lead, .page-card p, .page-band p { color: var(--kanonis-color-text-muted); }
-footer { background: transparent; border-top-color: var(--kanonis-color-border-subtle); color: var(--kanonis-color-text-muted); }
-.site-header kanonis-theme-toggle { flex: 0 0 auto; }
-
-@media (max-width: 850px) {
-  .site-header kanonis-theme-toggle { margin-inline-start: auto; }
-}
-
-/* Let the component style its action; legacy .button rules otherwise paint a second box. */
-kanonis-button.button { padding: 0; border: 0; background: transparent; box-shadow: none; }
-.doc-table b { color: var(--kanonis-color-text-primary); }
-.doc-table span, .trust-grid p { color: var(--kanonis-color-text-secondary); }
-
-/* Semantic foregrounds must follow the selected theme as well as the surfaces. */
-.page-hero h1, .docs h1, .page-card h2, .page-card h3, .doc-section h2,
-.standard-grid b, .icon-tile b, footer .brand { color: var(--kanonis-color-text-primary); }
-.page-hero > p, .docs-lead, .doc-section > p:not(.eyebrow),
-.page-card p, .page-band p, .doc-table span, .trust-grid p, .icon-tile span,
-.site-header:not(.home-header) .brand small { color: var(--kanonis-color-text-secondary) !important; }
-.docs-nav { background: var(--kanonis-color-bg-surface-subtle); border-color: var(--kanonis-color-border-default); }
-.docs-nav a { color: var(--kanonis-color-accent-hover); }
-.doc-section { border-color: var(--kanonis-color-border-default); }
-.doc-steps div, .standard-grid span { background: var(--kanonis-color-bg-surface); color: var(--kanonis-color-text-primary); border-color: var(--kanonis-color-border-default); }
-.doc-steps strong { color: var(--kanonis-color-accent-hover); }
-.doc-steps p { color: var(--kanonis-color-text-secondary) !important; }
+.page-card::part(body), .page-band::part(body) { padding: clamp(1.35rem,2.3vw,2rem); }
+.page-card:has(a):is(:hover,:focus-within)::part(card) { border-color: #6289dc; background: #10254a; }
+.page-card h2, .page-card h3 { font-size: 1.4rem; line-height: 1.23; letter-spacing: -.025em; }
+.page-card h2:has(a) { display: flex; gap: .5rem; justify-content: space-between; }
+.page-card h2:has(a)::after { content: '↗'; color: var(--blue); font-size: 1rem; }
+.page-card .icon, .icon-tile svg { width: 36px; height: 36px; color: var(--blue); margin-bottom: 1rem; }
+.cap-icon { display: block; color: var(--blue); font: 600 .92rem monospace; margin-bottom: 1rem; }
+.page-card p { margin-top: .8rem; }
+.page-band { display: block; margin-block: 2.5rem; }
+.page-band h2, .chapter-title { font-size: clamp(1.8rem,3vw,2.45rem); }
+.page-band p { max-width: 76ch; }
+.chapter-title { margin: 3.8rem 0 1.6rem; }
+.icon-list { display: grid; gap: 1rem; }
+.icon-tile { text-align: center; }
+.icon-tile b, .icon-tile span { display: block; margin-top: .6rem; }
+.icon-tile span { color: var(--copy); }
+.product-intelligence { filter: hue-rotate(51deg); }
+@media (max-width: 940px) { .page-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 640px) { .page-grid { grid-template-columns: 1fr; } }
+.page-band::part(panel) { padding: 0; }
+#product-capabilities { display: flex; flex-wrap: wrap; gap: .75rem; }
+#product-capabilities .page-card { flex: 1 1 180px; }
+#product-capabilities .page-card::part(body) { padding: 1.4rem; }
+#product-capabilities h2 { font-size: 1.1rem; }

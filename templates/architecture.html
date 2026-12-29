@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Each domain runs its own Node. Nexus brings the domains into one view. Select a product in the diagram to learn what it does.">
     <title>Ontarchon Architecture</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="page.css">
@@ -15,22 +16,107 @@
 </header>
 <main class="page-main">
     <section class="page-hero"><p class="eyebrow">Reference architecture</p>
-        <h1>Federated by design. Unified in meaning.</h1>
-        <p>Ontarchon separates domain autonomy from enterprise visibility. Every Node owns its boundary; Nexus connects
-            the landscape through contracts and discovery.</p></section>
-    <div class="page-band"><h2>Nexus → Lexicon → Ontology → Node</h2>
-        <p>Lexicon defines the canonical model. Node operates authoritative data. Gateway exposes APIs and events.
-            Semantics publishes meaning. Registry and Nexus provide discovery and portfolio insight. Chronicle and
-            Steward provide evidence and accountability across the flow.</p></div>
-    <section class="page-grid">
-        <article class="page-card"><h3>Domain boundary</h3>
-            <p>Each Node has isolated PostgreSQL persistence, configuration, authorization and audit history.</p>
-        </article>
-        <article class="page-card"><h3>Enterprise plane</h3>
-            <p>Nexus reads Registry metadata and routes to Nodes without duplicating their master data.</p></article>
-        <article class="page-card"><h3>Security boundary</h3>
-            <p>OAuth 2.0, OpenID Connect, PKCE and ABAC enforce least-privilege access.</p></article>
+        <h1>Where the data lives</h1>
+        <p>Each domain runs its own Node. Nexus brings the domains into one view. Select a product in the diagram to learn what it does.</p>
     </section>
+    <section class="product-intelligence" aria-label="Interactive Ontarchon product graph">
+      <div class="graph-caption"><span class="graph-signal"></span><span>Ontarchon suite</span><span class="graph-caption-rule"></span><span>Connected topology</span></div>
+      <div class="intelligence-map">
+        <svg class="intelligence-connections" viewBox="0 0 900 760" aria-hidden="true">
+          <defs><radialGradient id="hub-aura"><stop stop-color="#45dfcb" stop-opacity=".15"/><stop offset="1" stop-color="#45dfcb" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="420" cy="410" r="235" fill="url(#hub-aura)"/>
+          <g class="map-orbits"><circle cx="420" cy="410" r="135"/><circle cx="420" cy="410" r="275"/><path d="M625 235L485 80Q650 -20 810 95L815 245L810 375Z"/></g>
+          <g class="map-edge domain-edge" data-from="nexus" data-to="node-a"><path d="M420 410L215 235"/><path class="edge-flow" style="animation-delay:-0s" d="M420 410L215 235"/></g>
+          <g class="map-edge domain-edge" data-from="nexus" data-to="node-b"><path d="M420 410L625 235"/><path class="edge-flow" style="animation-delay:-0.7s" d="M420 410L625 235"/></g>
+          <g class="map-edge domain-edge" data-from="nexus" data-to="node-c"><path d="M420 410L215 585"/><path class="edge-flow" style="animation-delay:-1.4s" d="M420 410L215 585"/></g>
+          <g class="map-edge domain-edge" data-from="nexus" data-to="node-d"><path d="M420 410L625 585"/><path class="edge-flow" style="animation-delay:-2.0999999999999996s" d="M420 410L625 585"/></g>
+          <g class="map-edge " data-from="nexus" data-to="lexicon"><path d="M420 410L420 220"/><path class="edge-flow" style="animation-delay:-2.8s" d="M420 410L420 220"/></g>
+          <g class="map-edge " data-from="nexus" data-to="ontology"><path d="M420 410L225 410"/><path class="edge-flow" style="animation-delay:-3.5s" d="M420 410L225 410"/></g>
+          <g class="map-edge " data-from="nexus" data-to="semantics"><path d="M420 410L615 410"/><path class="edge-flow" style="animation-delay:-4.199999999999999s" d="M420 410L615 410"/></g>
+          <g class="map-edge " data-from="nexus" data-to="relay"><path d="M420 410L420 610"/><path class="edge-flow" style="animation-delay:-4.8999999999999995s" d="M420 410L420 610"/></g>
+          <g class="map-edge " data-from="node-b" data-to="audit"><path d="M625 235L485 80"/><path class="edge-flow" style="animation-delay:-5.6s" d="M625 235L485 80"/></g>
+          <g class="map-edge " data-from="node-b" data-to="gateway"><path d="M625 235L650 70"/><path class="edge-flow" style="animation-delay:-6.3s" d="M625 235L650 70"/></g>
+          <g class="map-edge " data-from="node-b" data-to="studio"><path d="M625 235L810 95"/><path class="edge-flow" style="animation-delay:-7s" d="M625 235L810 95"/></g>
+          <g class="map-edge " data-from="node-b" data-to="graph"><path d="M625 235L815 245"/><path class="edge-flow" style="animation-delay:-7.699999999999999s" d="M625 235L815 245"/></g>
+          <g class="map-edge " data-from="node-b" data-to="registry"><path d="M625 235L810 375"/><path class="edge-flow" style="animation-delay:-8.399999999999999s" d="M625 235L810 375"/></g>
+        </svg>
+        <a class="map-node hub" data-map-node="nexus" data-product="Nexus" href="/en/product/nexus" style="--x:46.667%;--y:53.947%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#nexus"/></svg></span>
+          <span class="map-name">Nexus</span><span class="map-description">Enterprise landscape</span>
+        </a>
+        <a class="map-node domain" data-map-node="node-a" data-product="Node" href="/en/product/node" style="--x:23.889%;--y:30.921%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#node"/></svg><span class="node-status"></span></span>
+          <span class="map-name">Node</span><span class="map-description">Authoritative runtime</span>
+        </a>
+        <a class="map-node domain featured" data-map-node="node-b" data-product="Node" href="/en/product/node" style="--x:69.444%;--y:30.921%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#node"/></svg><span class="node-status"></span></span>
+          <span class="map-name">Node</span><span class="map-description">Authoritative runtime</span>
+        </a>
+        <a class="map-node domain" data-map-node="node-c" data-product="Node" href="/en/product/node" style="--x:23.889%;--y:76.974%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#node"/></svg><span class="node-status"></span></span>
+          <span class="map-name">Node</span><span class="map-description">Authoritative runtime</span>
+        </a>
+        <a class="map-node domain" data-map-node="node-d" data-product="Node" href="/en/product/node" style="--x:69.444%;--y:76.974%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#node"/></svg><span class="node-status"></span></span>
+          <span class="map-name">Node</span><span class="map-description">Authoritative runtime</span>
+        </a>
+        <a class="map-node tool map-product" data-map-node="lexicon" data-product="Lexicon" href="/en/product/lexicon" style="--x:46.667%;--y:28.947%">
+          <span class="map-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v15M12 5C8 2 4 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-2-1-6-2-10 1Z"/></svg></span>
+          <span class="map-name">Lexicon</span><span class="map-description">Shared vocabulary</span>
+        </a>
+        <a class="map-node tool" data-map-node="ontology" data-product="Ontology" href="/en/product/ontology" style="--x:25.000%;--y:53.947%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#semantics"/></svg></span>
+          <span class="map-name" data-i18n-ignore>Ontology</span><span class="map-description">Ontology browsing</span>
+        </a>
+        <a class="map-node tool" data-map-node="semantics" data-product="Semantics" href="/en/product/semantics" style="--x:68.333%;--y:53.947%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#semantics"/></svg></span>
+          <span class="map-name">Semantics</span><span class="map-description">Machine meaning</span>
+        </a>
+        <a class="map-node tool" data-map-node="relay" data-product="Relay" href="/en/product/relay" style="--x:46.667%;--y:80.263%">
+          <span class="map-symbol"><img src="/brand/icons/relay.svg" alt=""></span>
+          <span class="map-name">Relay</span><span class="map-description">Enterprise events</span>
+        </a>
+        <a class="map-node satellite" data-map-node="audit" data-product="Chronicle" href="/en/product/chronicle" style="--x:53.889%;--y:10.526%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#chronicle"/></svg></span>
+          <span class="map-name">Audit</span><span class="map-description">Immutable evidence</span>
+        </a>
+        <a class="map-node satellite" data-map-node="gateway" data-product="Gateway" href="/en/product/gateway" style="--x:72.222%;--y:9.211%">
+          <span class="map-symbol"><svg aria-hidden="true"><use href="/icons.svg#gateway"/></svg></span>
+          <span class="map-name">Gateway</span><span class="map-description">Open integration</span>
+        </a>
+        <a class="map-node satellite map-product" data-map-node="studio" data-product="Studio" href="/en/product/studio" style="--x:90.000%;--y:12.500%">
+          <span class="map-symbol"><img src="/brand/icons/studio.svg" alt=""></span>
+          <span class="map-name">Studio</span><span class="map-description">Node workspace</span>
+        </a>
+        <a class="map-node satellite" data-map-node="graph" data-product="Graph" href="/en/product/graph" style="--x:90.556%;--y:32.237%">
+          <span class="map-symbol"><img src="/brand/icons/graph.svg" alt=""></span>
+          <span class="map-name">Graph</span><span class="map-description">Connected topology</span>
+        </a>
+        <a class="map-node satellite" data-map-node="registry" data-product="Registry" href="/en/product/registry" style="--x:90.000%;--y:49.342%">
+          <span class="map-symbol"><img src="/brand/icons/registry.svg" alt=""></span>
+          <span class="map-name">Registry</span><span class="map-description">Discovery &amp; authority</span>
+        </a>
+      </div>
+      <div class="map-footer"><span><i class="legend-node"></i>Product</span><span><i class="legend-edge"></i>Semantic relation</span><span><i class="legend-pulse"></i>Example data flow</span></div>
+    </section>
+    <section class="reading">
+        <h2>What happens during a search?</h2>
+        <dl>
+            <div><dt>01 / Discover</dt><dd>Nexus reads the configured list of Nodes. Each Node describes its domain, object types and dependencies. A registry can join the landscape without moving its records.</dd></div>
+            <div><dt>02 / Query</dt><dd>Nexus sends the search to the participating Nodes. Each Node applies its own access rules and returns matching records. Nexus combines the results and keeps the source visible.</dd></div>
+            <div><dt>03 / Check coverage</dt><dd>If a Node is unavailable, Nexus can still show matches from the responding Nodes. Check which sources were unavailable before concluding that a record does not exist.</dd></div>
+        </dl>
+    </section>
+    <section class="reading">
+        <h2>What happens during a write?</h2>
+        <dl>
+            <div><dt>Access and validation</dt><dd>The receiving Node checks the requested operation against the user’s permissions and validates the data against the active schema.</dd></div>
+            <div><dt>Concurrent changes</dt><dd>The client supplies the version it read. If that version is out of date, the writer must retrieve the newer record and reconcile the changes.</dd></div>
+            <div><dt>Transaction boundary</dt><dd>The Node commits the record, version, audit entry and outgoing event together in PostgreSQL. Delivery to subscribers can happen after the transaction completes.</dd></div>
+        </dl>
+    </section>
+    <div class="actions"><a class="primary" href="standards.html">Review the standards <span aria-hidden="true">→</span></a><a class="secondary" href="/demo">Explore the demo <span aria-hidden="true">↗</span></a></div>
 </main>
+<script src="home.js"></script>
 </body>
 </html>

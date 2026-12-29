@@ -3,13 +3,15 @@
 [![Publish Ontarchon](https://github.com/Endeavoury/Ontarchon-public/actions/workflows/pages.yml/badge.svg)](https://github.com/Endeavoury/Ontarchon-public/actions/workflows/pages.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-**[Explore the website](https://endeavoury.github.io/Ontarchon-public/) · [Latest release](https://github.com/Endeavoury/Ontarchon-public/releases/latest) · [Get help](SUPPORT.md)**
+**[Explore the website](https://ontarchon.com/) · [Latest release](https://github.com/Endeavoury/Ontarchon-public/releases/latest) · [Get help](SUPPORT.md)**
 
 Ontarchon is a master data management platform for organizations where different teams own different records. It connects those records to shared definitions, ownership, relationships and change history.
 
 Consider a customer address. One team maintains the address, another defines what counts as a billing address, and several applications need to know when it changes. Ontarchon lets those teams describe the same concept, identify the authoritative source and trace how a change reaches other systems.
 
-This repository contains the **public website**. Its interactive map and 13 product guides explain the platform in English and Dutch. The site runs as static HTML, CSS and JavaScript. You can explore it without an account, database or running Ontarchon services.
+This repository contains the **public website**. Its interactive map and 14 product and capability guides explain the platform in English and Dutch. The site runs as static HTML, CSS and JavaScript. You can explore it without an account, database or running Ontarchon services.
+
+[Try the five demos](https://ontarchon.com/demo/) with fictional records from ten registry models. Changes are local to the current page and reset on reload. The API examples are simulated.
 
 ## Explore the platform
 
