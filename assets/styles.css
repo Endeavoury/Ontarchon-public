@@ -1,19 +1,11 @@
 :root {
-  --night: #050e22;
-  --surface: #0c1932;
-  --ink: #f5f8ff;
-  --copy: #becbe3;
-  --edge: #263857;
-  --blue: #8eb6ff;
-  --primary: #255be0;
+  --night: var(--background);
+  --surface: var(--card);
+  --ink: var(--foreground);
+  --copy: var(--muted-foreground);
+  --edge: var(--border);
   --measure: 1240px;
   --gutter: clamp(20px, 5vw, 84px);
-  --kanonis-color-bg-canvas: var(--night);
-  --kanonis-color-bg-surface: var(--surface);
-  --kanonis-color-text-primary: var(--ink);
-  --kanonis-color-text-secondary: var(--copy);
-  --kanonis-color-border-default: var(--edge);
-  --kanonis-color-accent-primary: var(--primary);
   color-scheme: dark;
   scroll-behavior: smooth;
 }
@@ -22,7 +14,7 @@ body {
   margin: 0;
   background: var(--night);
   color: var(--ink);
-  font: 1rem/1.65 var(--kanonis-font-sans, system-ui, sans-serif);
+  font: 1rem/1.65 var(--font-sans, system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
 }
 main, footer { position: relative; }
@@ -38,7 +30,7 @@ p { color: var(--copy); margin: 1rem 0 0; text-wrap: pretty; }
   display: flex;
   gap: .8rem;
   align-items: center;
-  font: 650 .76rem/1.5 var(--kanonis-font-sans,system-ui,sans-serif);
+  font: 650 .76rem/1.5 var(--font-sans, system-ui, sans-serif);
   letter-spacing: .13em;
   text-transform: uppercase;
   color: var(--blue);

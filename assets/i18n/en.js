@@ -117,7 +117,7 @@ window.ONTARCHON_I18N = Object.fromEntries([
   "Try all five products",
   "Open the landscape and select the address and buildings registry (BAG). Compare its object types with those of the population registry (BRP).",
   "Choose BAG, open Nummeraanduiding and select a record. Change its postcode, save it and compare the latest two versions in the history.",
-  "Expand the GET operation for nummeraanduidingen in Swagger UI. Choose “Try it out” and “Execute”. Compare the returned identifiers and postcodes.",
+  "Open API explorer. Expand the GET operation for nummeraanduidingen in Swagger UI. Choose “Try it out” and “Execute”. Compare the returned identifiers and postcodes.",
   "Search for Persoon in the vocabulary. Read the definition, inspect the source and find the relationship to an address.",
   "Find the class Persoon. Examine its attributes and relationships, then inspect the mappings to the object types used by the Nodes.",
   "The demo uses fictional records. Each app starts with a fresh copy. Reload to undo your edits.",

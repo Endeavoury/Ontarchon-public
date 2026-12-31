@@ -15,9 +15,9 @@ const styles = names => names.map(name => `<link rel="stylesheet" href="${name}.
 const scripts = names => names.map(name => `<script src="${name}.js"></script>`).join('\n');
 const head = scripts(['site-lang', 'i18n']) +
   '<link rel="icon" href="ontarchon-mark.svg">' +
-  styles(['shared-design-tokens', 'shared-design-system']);
+  styles(['spartan']);
 const appearance = styles(['brand', 'iconography-svg', 'wcag', 'product-family', 'home-enterprise', 'site-appearance']);
-const footer = '<script type="module" src="shared-design-system.js"></script>' +
+const footer =
   scripts(['site-nav', 'site-shell', 'ambient-particles', 'iconography', 'product-links', 'responsive']);
 
 const products = [...readFileSync('assets/product.js', 'utf8').matchAll(/(\w+):\{name:/g)].map(match => match[1]);

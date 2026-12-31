@@ -2,6 +2,12 @@
 
 This log covers the public website and its repository documentation. See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for tagged snapshots.
 
+## [v1.2.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.2.0) · 2026-12-31
+
+- Share the Spartan navy and blue palette across the website and all five demos.
+- Explore the Node viewer and open the API explorer from its navigation.
+- Browse Lexicon, Ontology, Node and Studio inside Nexus through Luigi.
+
 ## [v1.1.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.1.0) · 2026-12-29
 
 - Introduce the full-screen dark homepage, a registry walkthrough and practical guides in English and Dutch.
