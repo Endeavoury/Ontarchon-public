@@ -9,7 +9,7 @@ find dist/Ontarchon-public -name '*.html' | wc -l
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
-The current build produces 60 HTML files. One is the root redirect, 26 belong to each language, and seven serve the demo entry, five applications and API explorer. The count catches missing routes. Browser checks catch missing scripts, wrong content and broken navigation.
+The current build produces 88 HTML files. One is the root redirect, 40 belong to each language, and seven serve the demo entry, five applications and API explorer. Tests also add a temporary bilingual guide pair and rebuild to verify automatic discovery. Browser checks catch missing scripts, wrong content and broken navigation.
 
 ## Browser checks
 

@@ -1,6 +1,6 @@
 # Ontarchon field guide
 
-Follow a postcode correction from a definition to a record, an API response and a history entry. Each guide answers a different question about the same change.
+Choose a product to learn its role, or follow a postcode correction from a definition to a record, an API response and a history entry.
 
 ## Product tour
 

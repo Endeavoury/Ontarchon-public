@@ -15,9 +15,9 @@ The site has two stages. Node.js writes a directory of static files. The browser
 | `/nl/documentation/contracts.html` | [API-contracten](guides/nl/contracts.md) |
 | `/en/product/relay/` | [Detail template](../templates/product.html) and [product data](../assets/product.js) |
 
-Each language has seven general pages, five additional documentation chapters and fourteen product and capability routes. Each product directory contains an `index.html` so direct navigation works on a static server.
+Each language has seven general pages, nineteen additional documentation chapters and fourteen product and capability routes. Each product directory contains an `index.html` so direct navigation works on a static server.
 
-[guides.mjs](../guides.mjs) renders each language's Markdown at build time, including the outline and chapter navigation. The browser filters links using the embedded chapter text. Rendering and navigation work without a runtime Markdown parser or network request to GitHub.
+[guides.mjs](../guides.mjs) discovers matching English and Dutch Markdown files and renders the directory, outline and chapter navigation at build time. The browser loads `guide-search.json` once per page from the selected language root and filters navigation links locally. If loading fails, title search remains available. Rendering and navigation work without a runtime Markdown parser or network request to GitHub.
 
 The five standalone browser interfaces and their third-party notices are hosted under `assets/demo/`. Their local request handler reads fictional records in memory. The static server serves each app at its own directory URL. Angular navigation uses hash routes.
 

@@ -1,6 +1,6 @@
 # Praktijkgids Ontarchon
 
-Volg een postcodecorrectie van de definitie tot het gegeven, het antwoord van de API en de versiegeschiedenis. Elke gids belicht een andere vraag over dezelfde wijziging.
+Kies een product en ontdek zijn rol of volg een postcodecorrectie van de definitie tot het gegeven, het antwoord van de API en de versiegeschiedenis.
 
 ## Productrondleiding
 

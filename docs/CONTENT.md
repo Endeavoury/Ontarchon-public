@@ -4,10 +4,12 @@
 
 Edit the matching Markdown files in [guides/en](guides/en/) and [guides/nl](guides/nl/). Only these directories supply the reader. Contributor and release instructions stay separate.
 
-1. Use the same lowercase filename in both languages and add its stem to `order` in [guides.mjs](../guides.mjs) when adding a chapter.
+1. Use the same path in both languages. Place demo workspaces under `applications/`, design and review capabilities under `capabilities/`, and general chapters directly in the language folder. The filename stem must be unique across these groups and use lowercase letters, digits or hyphens, beginning with a letter. For a catalogue entry use its product slug, e.g. `applications/node.md`.
 2. Begin with one plain `# Title` and an introductory paragraph for the page description. Use `##` headings in the same order in both languages. Section numbers preserve the reader's position during language changes. The first five overview headings keep the original public fragment names.
-3. Use paragraphs, lists, emphasis, blockquotes, inline code and fenced code. Link to a sibling using `[Read the contract](contracts.md)` or to a public HTTPS URL. Links to the public demos are rebased for local previews. Raw HTML is disabled.
+3. Use paragraphs, lists, emphasis, blockquotes, inline code and fenced code. Link with relative Markdown paths such as `[Node](node.md)` or `[Gateway](../capabilities/gateway.md)` from an application. Public HTTPS links are supported. Links to the public demos are rebased for local previews. Raw HTML is disabled.
 4. Run `npm test` and preview both languages. Test the search field, section links, Markdown source link and next/previous navigation. The source link points to `master` and becomes available when the files land there.
+
+The build discovers the files directly. For example, adding `en/capabilities/sample.md` and `nl/capabilities/sample.md` under `docs/guides/` automatically adds `/en/documentation/sample.html` and its Dutch counterpart. The title and introductory paragraph supply the directory entry. The sidebar, reading order and per-language search index update in the same build. The six introductory guides retain their order; new entries follow in filename order within each group. Only the product catalogue needs additional work if you are launching a new product.
 
 ## Correct a sentence
 

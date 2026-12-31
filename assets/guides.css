@@ -27,8 +27,24 @@
 .guide-index input:focus { outline: 2px solid #85adff; outline-offset: 2px; }
 .guide nav a { text-decoration: none; color: var(--copy); }
 .guide nav a:hover { color: white; text-decoration: underline; }
-.guide-index a:not([hidden]) { display: flex; padding: .6rem; gap: .75rem; border-radius: .4rem; }
-.guide-index a span { color: #93b7ff; font: .78rem/1.5rem monospace; flex: none; }
+.guide-index summary { display: none; }
+.guide-index a:not([hidden]) { display: block; padding: .36rem .6rem; border-radius: .4rem; }
+.guide-index nav { overflow: auto; max-height: calc(100dvh - var(--header-height) - 13rem); padding: .4rem; }
+.guide-index strong { display: block; margin: .25rem .6rem .5rem; color: #a7c7ff; }
+.guide-index nav div + div { margin-top: 1.1rem; }
+.guide-copy .guide-directory a {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 3fr;
+  gap: 1rem;
+  border-top: 1px solid var(--edge);
+  padding: 1rem 0;
+  text-decoration: none;
+}
+.guide-directory p { margin-bottom: 1rem; }
+.guide-directory a:hover span { color: white; }
+.guide-directory a strong { color: #a7c7ff; text-decoration: underline; }
+.guide-directory a span { color: var(--copy); }
+.guide-product { display: inline-block; margin-top: 2rem; }
 .guide-index a[aria-current] { background: #153367; color: white; font-weight: 650; }
 .guide-outline a { display: block; padding-block: .4rem; }
 .guide-outline strong { display: block; margin-bottom: .6rem; }
@@ -67,9 +83,12 @@
   .guide { display: flex; flex-direction: column; padding-top: 1.5rem; gap: 1.6rem; }
   .guide > * { width: 100%; }
   .guide-index { position: static; max-height: none; }
-  .guide-index nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .guide-index a:not([hidden]) { gap: .45rem; padding: .45rem; }
-  .guide-index a span { display: none; }
+  .guide-index summary { display: list-item; padding: .4rem 0; cursor: pointer; color: #a7c7ff; }
+  .guide-index nav { max-height: 45dvh; }
+  .guide-index nav div:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-index nav strong { grid-column: 1 / -1; }
+  .guide-index a:not([hidden]) { padding: .45rem; }
+  .guide-copy .guide-directory a { grid-template-columns: 1fr; gap: .25rem; }
   .guide-index .eyebrow, .guide-index input { margin-bottom: .6rem; }
   .guide-outline { border-top: 1px solid var(--edge); padding-top: 1.5rem; }
 }

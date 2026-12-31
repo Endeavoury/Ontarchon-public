@@ -25,17 +25,21 @@ const products = [...readFileSync('assets/product.js', 'utf8').matchAll(/(\w+):\
 if (!products.length) throw Error('Missing product routes');
 
 for (const lang of ['en', 'nl']) {
+  const docs = guides(lang, products);
+  mkdirSync(`${output}/${lang}`, { recursive: true });
+  writeFileSync(`${output}/${lang}/guide-search.json`, JSON.stringify(docs.search));
   for (const file of readdirSync('templates')) {
     const template = readFileSync('templates/' + file, 'utf8');
-    const pages = file === 'documentation.html' ? guides(lang)
-      : file === 'product.html' ? products.map(key => ({ page: `product/${key}/index.html` }))
+    const pages = file === 'documentation.html' ? docs.pages
+      : file === 'product.html' ? products.map(key => ({ page: `product/${key}/index.html`, key }))
       : [{ page: file }];
-    for (const { page, title, description, body } of pages) {
+    for (const { page, title, description, body, key } of pages) {
       const root = '../'.repeat(page.split('/').length);
       const html = template.replace('lang="en"', `lang="${lang}"`)
         .replace('{{title}}', () => title)
         .replace('{{description}}', () => description)
         .replace('{{body}}', () => body)
+        .replace('{{product}}', key)
         .replace('<head>', '<head>' + head)
         .replace('</head>', appearance + '</head>')
         .replace('</body>', footer + '</body>')

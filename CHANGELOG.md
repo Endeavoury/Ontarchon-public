@@ -2,6 +2,11 @@
 
 This log covers the public website and its repository documentation. See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for tagged snapshots.
 
+## [v1.4.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.4.0) · 2026-12-31
+
+- Add English and Dutch guides for five applications and nine capabilities, with worked examples and links from each product page.
+- Discover new Markdown guides automatically and include them in the documentation directory, grouped navigation and full-text search.
+
 ## [v1.3.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.3.0) · 2026-12-31
 
 - Read and search six guides in English or Dutch, built from Markdown in this repository.
