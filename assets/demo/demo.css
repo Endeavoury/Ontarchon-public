@@ -25,6 +25,9 @@ body :is(ontarchon-ontology-root, ontarchon-studio-root, ontarchon-nexus-root, o
   text-transform: uppercase;
   letter-spacing: .12em;
   color: #8eb6ff;
+  padding-left: 1.25rem;
+  border-left: 1px solid #263857;
+  line-height: 1.5rem;
 }
 #demo-bar strong::before {
   content: '';
@@ -49,24 +52,40 @@ body :is(ontarchon-ontology-root, ontarchon-studio-root, ontarchon-nexus-root, o
   cursor: pointer;
 }
 #demo-bar :is(button, select) { background: #0c1932; border-color: #465d85; }
-#demo-bar select { min-width: 0; max-width: 13rem; }
+#demo-bar .demo-back { gap: .45rem; color: #adcaff; }
+#demo-bar select { width: auto; min-width: 0; max-width: 13rem; }
 #demo-bar a[aria-current] { background: #172d56; color: #adcaff; }
 #demo-bar :is(a,button):hover { background: #142545; color: white; }
 #demo-bar span { margin-left: auto; font-size: .8rem; }
 #demo-bar :focus-visible { outline: 2px solid #85adff; outline-offset: 2px; }
 #demo-bar #demo-product, #swagger-ui .topbar { display: none; }
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   #demo-bar span { display: none; }
   #demo-reset { margin-left: auto; }
 }
-@media (max-width: 850px) {
+@media (max-width: 1000px) {
   #demo-bar { gap: .5rem; }
   #demo-bar .demo-links { display: none; }
   #demo-bar #demo-product { display: block; flex-shrink: 0; }
   #demo-bar :is(button,select) { padding: 0 .4rem; }
 }
-@media (max-width: 460px) {
-  #demo-bar:has(#demo-registry) strong { display: none; }
+@media (max-width: 600px) {
+  #demo-bar strong { display: none; }
+  :root:not(.embedded-demo):has(#demo-registry) { --demo-height: 96px; }
+  #demo-bar:has(#demo-registry) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "back reset" "product registry";
+    padding-block: .5rem;
+  }
+  #demo-bar .demo-back { grid-area: back; padding-inline: .25rem; }
+  #demo-reset { grid-area: reset; }
+  #demo-bar #demo-product { grid-area: product; }
+  #demo-bar #demo-registry { grid-area: registry; max-width: none; width: 100%; }
+}
+@media (max-width: 370px) {
+  #demo-bar { font-size: 13px; gap: .25rem; }
+  #demo-bar :is(button,select) { padding-inline: .2rem; }
 }
 .embedded-demo { --demo-height: 0px; }
 .embedded-demo #demo-bar { display: none; }

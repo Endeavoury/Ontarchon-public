@@ -2,6 +2,11 @@
 
 This log covers the public website and its repository documentation. See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for tagged snapshots.
 
+## [v1.2.1](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.2.1) · 2026-12-31
+
+- Add a Back to website link to every demo header, including the Node API explorer.
+- Order the desktop links and mobile selector as Nexus, Lexicon, Ontology, Studio and Node.
+
 ## [v1.2.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.2.0) · 2026-12-31
 
 - Share the Spartan navy and blue palette across the website and all five demos.
