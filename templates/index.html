@@ -9,10 +9,7 @@
   <link rel="stylesheet" href="home.css">
 </head>
 <body class="home-body">
-  <header class="site-header">
-    <a class="brand" href="index.html">Ontarchon</a>
-    <nav><a href="products.html">Products</a><a href="documentation.html">Documentation</a></nav>
-  </header>
+  {{header}}
   <main>
     <section class="intelligence-hero">
       <canvas id="intelligence-canvas" aria-hidden="true"></canvas>
@@ -31,7 +28,7 @@
     </section>
     <div class="standards-strip">
       <div class="wrap">
-        <a href="standards.html">Open standards <span aria-hidden="true">→</span></a>
+        <a href="documentation.html#standards">Open standards <span aria-hidden="true">→</span></a>
         <b>OpenAPI 3.1</b><b>JSON Schema</b><b>MIM 1.2</b><b>NL-SBB</b><b>SKOS</b><b>RDF / OWL</b>
       </div>
     </div>
@@ -40,7 +37,7 @@
         <p class="eyebrow">Product suite</p>
         <h2>Five products, one shared vocabulary.</h2>
         <p>Start with the task at hand. An architect can follow dependencies across domains while a steward works on one record.</p>
-        <a class="inline-link" href="products.html">All products and capabilities <span aria-hidden="true">→</span></a>
+        <a class="inline-link" href="platform.html#products">All products and capabilities <span aria-hidden="true">→</span></a>
       </div>
       <div class="suite-list">
         <a class="suite-row" data-product="Nexus" href="product/nexus">
@@ -95,7 +92,7 @@
       <div class="cases">
         <article><svg aria-hidden="true"><use href="/icons.svg#nexus"/></svg><h3>Public registries</h3><p>A municipality needs to know which buildings stand on a parcel. Connect cadastral objects to building records while preserving each registry’s identifiers.</p><a class="inline-link" href="/demo">Explore ten registries <span aria-hidden="true">↗</span></a></article>
         <article><svg aria-hidden="true"><use href="/icons.svg#semantics"/></svg><h3>Business definitions</h3><p>Finance and sales both use “customer”. Document whether each team means a legal entity, a billing account or a contact, then link each term to its model.</p><a class="inline-link" href="product/lexicon">Explore Lexicon <span aria-hidden="true">→</span></a></article>
-        <article><svg aria-hidden="true"><use href="/icons.svg#gateway"/></svg><h3>Application integration</h3><p>Before connecting a new supplier portal, inspect the published schema for required fields and stable identifiers. Test the request against fictional records.</p><a class="inline-link" href="standards.html">Review the standards <span aria-hidden="true">→</span></a></article>
+        <article><svg aria-hidden="true"><use href="/icons.svg#gateway"/></svg><h3>Application integration</h3><p>Before connecting a new supplier portal, inspect the published schema for required fields and stable identifiers. Test the request against fictional records.</p><a class="inline-link" href="documentation.html#standards">Review the standards <span aria-hidden="true">→</span></a></article>
       </div>
     </section>
     <section class="wrap chapter split questions">

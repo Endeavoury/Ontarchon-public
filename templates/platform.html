@@ -10,17 +10,15 @@
     <link rel="stylesheet" href="explore.css">
 </head>
 <body>
-<header class="site-header"><a class="brand" href="index.html"><span
-        class="brand-mark">O</span><span><b>ONTARCHON</b><small>Platform</small></span></a>
-    <nav><a href="products.html">Products</a><a href="architecture.html">Architecture</a><a href="standards.html">Standards</a><a
-            href="documentation.html">Documentation</a></nav>
-</header>
+{{header}}
 <main class="page-main">
     <section class="split-hero">
       <div class="page-hero"><p class="eyebrow">The Ontarchon platform</p>
         <h1>Manage master data at its source</h1>
         <p>An address, a person and a parcel can appear together on one screen. Their records belong to different teams. Ontarchon keeps those responsibilities visible from the first definition to the latest update.</p>
-        <a class="inline-link" href="documentation/authority.html">Read the ownership guide <span aria-hidden="true">→</span></a>
+        <nav class="jump" aria-label="Platform">
+          <a href="#products">Products</a><a href="#capabilities">Capabilities</a><a href="#walkthrough">Walkthrough</a>
+        </nav>
       </div>
       <fieldset class="scenario">
         <legend>What changed?</legend>
@@ -42,7 +40,7 @@
         <p class="move">Procurement links S-42 to A-28. The postcode on A-17 stays valid for everyone still there.</p>
       </fieldset>
     </section>
-    <section class="reading">
+    <section class="reading" id="walkthrough">
       <p class="eyebrow">From source to application</p>
       <h2>Follow a correction across teams</h2>
       <dl>
@@ -51,46 +49,69 @@
         <div><dt><a href="product/node/">03 · Node</a></dt><dd>The Node checks the change against its model and records a version. Compare the old and new postcode and verify that the address identifier stayed the same.</dd></div>
         <div><dt><a href="documentation/contracts.html">04 · API</a></dt><dd>The order system can read the address again by identifier. If a shipping label already exists, the fulfilment team decides whether to reprint it.</dd></div>
       </dl>
+      <a class="inline-link" href="documentation/authority.html">Read the ownership guide <span aria-hidden="true">→</span></a>
       <a class="inline-link" href="documentation/history.html">Compare two versions <span aria-hidden="true">→</span></a>
     </section>
-    <h2 class="chapter-title">How the domains fit together</h2>
-    <section class="page-grid">
-        <article class="page-card dark">
-            <svg class="icon">
-                <use href="icons.svg#node"/>
-            </svg>
-            <h2>Authoritative Nodes</h2>
-            <p>Autonomous runtimes with their own model, data, security and audit boundary.</p></article>
-        <article class="page-card">
-            <svg class="icon">
-                <use href="icons.svg#forge"/>
-            </svg>
-            <h2>Canonical modelling</h2>
-            <p>Define objects, identifiers, rules and relationships once in a versioned model.</p></article>
-        <article class="page-card">
-            <svg class="icon">
-                <use href="icons.svg#semantics"/>
-            </svg>
-            <h2>Semantic continuity</h2>
-            <p>Publish MIM, RDF, OWL and SHACL directly from the operational model.</p></article>
-        <article class="page-card">
-            <svg class="icon">
-                <use href="icons.svg#chronicle"/>
-            </svg>
-            <h2>Evidence by default</h2>
-            <p>Immutable versions, diffs and audit entries make every decision explainable.</p></article>
-        <article class="page-card">
-            <svg class="icon">
-                <use href="icons.svg#steward"/>
-            </svg>
-            <h2>Federated governance</h2>
-            <p>Assign authority and stewardship while preserving domain ownership.</p></article>
-        <article class="page-card">
-            <svg class="icon">
-                <use href="icons.svg#gateway"/>
-            </svg>
-            <h2>Open integration</h2>
-            <p>Stable URI-first REST APIs, OpenAPI contracts, bulk operations and events.</p></article>
+    <section class="catalogue-intro" id="products"><p class="eyebrow">Product family</p>
+        <h2 class="chapter-title">Choose the right workspace</h2>
+        <p>Find a source in Nexus, manage a domain in Studio or inspect the API of a Node. Lexicon and Ontology give those records a shared vocabulary and a model of their relationships.</p>
+        <nav class="jump" aria-label="Product family">
+            <a href="#nexus">Nexus</a><a href="#studio">Studio</a><a href="#node">Node</a><a href="#lexicon">Lexicon</a><a href="#ontology" data-i18n-ignore>Ontology</a><a href="#capabilities">Capabilities</a>
+        </nav>
+    </section>
+    <section class="workspaces">
+        <article id="nexus">
+            <h2><img src="brand/icons/nexus.svg" alt=""><a href="product/nexus/">Nexus</a></h2>
+            <div><h3>Who owns this record?</h3>
+            <p>Search across Nodes and inspect the landscape. Compare the address and population registers to see where a postcode correction belongs.</p></div>
+            <div><a href="/demo/nexus">Try Nexus ↗</a><a href="documentation/authority.html">Record ownership</a></div>
+        </article>
+        <article id="studio">
+            <h2><img src="brand/icons/studio.svg" alt=""><a href="product/studio/">Studio</a></h2>
+            <div><h3>What changed in this domain?</h3>
+            <p>Open a record in one Node, inspect its relationships and review the audit trail. Compare the postcode before and after a correction.</p></div>
+            <div><a href="/demo/studio">Try Studio ↗</a><a href="documentation/history.html">Change history</a></div>
+        </article>
+        <article id="node">
+            <h2><img src="brand/icons/node.svg" alt=""><a href="product/node/">Node</a></h2>
+            <div><h3>How can my application read the data?</h3>
+            <p>Each Node manages its own model, validation rules, records and APIs. Inspect a GET operation and find the identifier your application should keep.</p></div>
+            <div><a href="/demo/node">Try Node ↗</a><a href="documentation/contracts.html">API contracts</a></div>
+        </article>
+        <article id="lexicon">
+            <h2><svg aria-hidden="true"><use href="icons.svg#semantics"/></svg><a href="product/lexicon/">Lexicon</a></h2>
+            <div><h3>What does this term mean?</h3>
+            <p>Review a definition, its source and synonyms. Distinguish a billing address from a delivery address before publishing a shared vocabulary.</p></div>
+            <div><a href="/demo/lexicon">Try Lexicon ↗</a><a href="documentation/vocabulary.html#section-1">Write a definition</a></div>
+        </article>
+        <article id="ontology">
+            <h2><svg aria-hidden="true"><use href="icons.svg#forge"/></svg><a href="product/ontology/" data-i18n-ignore>Ontology</a></h2>
+            <div><h3>How do the concepts relate?</h3>
+            <p>Trace concepts to classes, attributes and relationships. Decide whether a destination belongs to the supplier or to an individual order.</p></div>
+            <div><a href="/demo/ontology">Try Ontology ↗</a><a href="documentation/vocabulary.html#section-2">Model a relationship</a></div>
+        </article>
+    </section>
+    <h2 class="chapter-title" id="capabilities">Capabilities across the suite</h2>
+    <p class="section-intro">These names describe capabilities within the product family. The five applications above are the entry points to the demo.</p>
+    <section class="page-grid capabilities">
+        <article class="page-card" id="registry"><h2><a href="product/registry/">Ontarchon Registry</a></h2>
+            <p>Discovery of systems, endpoints, authoritative sources and ownership.</p></article>
+        <article class="page-card" id="graph"><h2><a href="product/graph/">Ontarchon Graph</a></h2>
+            <p>Visualize MDM landscape, object topology and record relationship graphs.</p></article>
+        <article class="page-card" id="forge"><h2><a href="product/forge/">Ontarchon Forge</a></h2>
+            <p>Configure root objects, identifiers, attributes, rules, relationships and safe migrations.</p></article>
+        <article class="page-card" id="semantics"><h2><a href="product/semantics/">Ontarchon Semantics</a></h2>
+            <p>Generate and browse MIM, RDF, OWL and SHACL semantic artefacts.</p></article>
+        <article class="page-card" id="chronicle"><h2><a href="product/chronicle/">Ontarchon Chronicle</a></h2>
+            <p>Immutable versions, diffs, audit trails and historical reconstruction.</p></article>
+        <article class="page-card" id="steward"><h2><a href="product/steward/">Ontarchon Steward</a></h2>
+            <p>Authority, ownership, stewardship and data-quality governance.</p></article>
+        <article class="page-card" id="gateway"><h2><a href="product/gateway/">Ontarchon Gateway</a></h2>
+            <p>REST/OpenAPI access and external integration surface.</p></article>
+        <article class="page-card" id="resolve"><h2><a href="product/resolve/">Ontarchon Resolve</a></h2>
+            <p>Matching, duplicate detection, merging and survivorship.</p></article>
+        <article class="page-card" id="relay"><h2><a href="product/relay/">Ontarchon Relay</a></h2>
+            <p>Events and integrations with Kafka, Service Bus and RabbitMQ.</p></article>
     </section>
     <section class="reading">
         <h2>Design your first domain</h2>
@@ -100,7 +121,7 @@
             <div><dt>Connect a second domain</dt><dd>When procurement needs a supplier’s address, reference the address record by its stable identifier. The team that maintains addresses can then correct the postcode without changing the supplier’s identity.</dd></div>
         </dl>
     </section>
-    <div class="actions"><a class="primary" href="products.html">Meet the products <span aria-hidden="true">→</span></a><a class="secondary" href="/demo">Explore the demo <span aria-hidden="true">↗</span></a></div>
+    <div class="actions"><a class="primary" href="documentation/tour.html">Follow the product tour <span aria-hidden="true">→</span></a><a class="secondary" href="/demo">Explore the demo <span aria-hidden="true">↗</span></a></div>
 </main>
 </body>
 </html>

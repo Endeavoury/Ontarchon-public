@@ -18,11 +18,12 @@
         `<a href="${root}product/${name.toLowerCase()}/" data-i18n-ignore>${name}</a>`).join('')}
     </div>
     <div><strong>Platform</strong>
-      <a href="${root}platform.html">Platform</a><a href="${root}products.html">Products</a>
-      <a href="${root}architecture.html">Architecture</a><a href="${root}standards.html">Standards</a>
+      <a href="${root}">Home</a><a href="${root}platform.html">Platform</a>
+      <a href="${root}architecture.html">Architecture</a>
     </div>
     <div><strong>Documentation</strong>
       <a href="${root}documentation.html">Product guide</a>
+      <a href="${root}documentation.html#standards">Standards</a>
       <a href="${root}#example">A registry example</a>
       <a href="${siteRoot}demo/">Open the demo</a>
     </div>

@@ -1,6 +1,6 @@
 # Support
 
-For questions about the website, start with the [README](README.md). For platform concepts, open **Documentation** or **Products** on the [website](https://endeavoury.github.io/Ontarchon-public/).
+For questions about the website, start with the [README](README.md). For platform concepts, open **Documentation** or **Platform** on the [website](https://ontarchon.com/).
 
 ## Common problems
 

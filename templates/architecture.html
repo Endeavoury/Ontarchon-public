@@ -9,11 +9,7 @@
     <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<header class="site-header"><a class="brand" href="index.html"><span
-        class="brand-mark">O</span><span><b>ONTARCHON</b><small>Architecture</small></span></a>
-    <nav><a href="platform.html">Platform</a><a href="products.html">Products</a><a
-            href="standards.html">Standards</a><a href="documentation.html">Documentation</a></nav>
-</header>
+{{header}}
 <main class="page-main">
     <section class="page-hero"><p class="eyebrow">Reference architecture</p>
         <h1>Where the data lives</h1>
@@ -115,7 +111,7 @@
             <div><dt>Transaction boundary</dt><dd>The Node commits the record, version, audit entry and outgoing event together in PostgreSQL. Delivery to subscribers can happen after the transaction completes.</dd></div>
         </dl>
     </section>
-    <div class="actions"><a class="primary" href="standards.html">Review the standards <span aria-hidden="true">→</span></a><a class="secondary" href="/demo">Explore the demo <span aria-hidden="true">↗</span></a></div>
+    <div class="actions"><a class="primary" href="documentation.html#standards">Review the standards <span aria-hidden="true">→</span></a><a class="secondary" href="/demo">Explore the demo <span aria-hidden="true">↗</span></a></div>
 </main>
 <script src="home.js"></script>
 </body>

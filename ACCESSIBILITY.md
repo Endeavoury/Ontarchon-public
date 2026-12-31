@@ -5,7 +5,7 @@ The public site's design target is [WCAG 2.2 Level AA](https://www.w3.org/TR/WCA
 ## Using the website
 
 - Press Tab at the top of a page to find the skip link. Activate it to move to the main content.
-- Tab through the map links or use **Products** for a text catalogue. The catalogue also includes products outside the map.
+- Tab through the map links or open **Platform** and select **Products** for a text catalogue. The catalogue also includes products outside the map.
 - On narrow screens, open the navigation menu with Enter or Space. Escape closes it and returns focus to the menu control.
 - Use the animation control to pause or resume background motion. The particle effect checks the system reduced-motion preference when the page loads.
 - Use **NL** or **EN** to switch languages. Direct links under `/nl/` and `/en/` select the page language.

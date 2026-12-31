@@ -9,15 +9,15 @@ find dist/Ontarchon-public -name '*.html' | wc -l
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
-The current build produces 88 HTML files. One is the root redirect, 40 belong to each language, and seven serve the demo entry, five applications and API explorer. Tests also add a temporary bilingual guide pair and rebuild to verify automatic discovery. Browser checks catch missing scripts, wrong content and broken navigation.
+The current build produces 96 HTML files. One is the root redirect, 44 belong to each language, and seven serve the demo entry, five applications and API explorer. Tests also add temporary application and standards guides and rebuild to verify automatic discovery. Browser checks catch missing scripts, wrong content and broken navigation.
 
 ## Browser checks
 
 1. Open the [root](http://127.0.0.1:8080/Ontarchon-public/). A browser listing Dutch should land on `/nl/`. Other preferences should select `/en/`.
 2. Open Architecture. Focus a map link with Tab, then follow it with Enter. Check the destination title and heading.
-3. Open the [English catalogue](http://127.0.0.1:8080/Ontarchon-public/en/products.html). Check all five workspaces and nine capability links, including products outside the map.
+3. Open the [English catalogue](http://127.0.0.1:8080/Ontarchon-public/en/platform.html#products). Check all five workspaces and nine capability links. Confirm the old `products.html#studio` bookmark opens Studio on Platform and `standards.html#exchange` opens the data exchange guide.
 4. Load [Dutch Relay](http://127.0.0.1:8080/Ontarchon-public/nl/product/relay/) directly, refresh, then switch to English. Verify the product remains Relay and the URL retains the project prefix.
-5. Follow the five primary links in both languages. Check the console for errors and network requests for missing styles, icons, scripts and dictionaries.
+5. Follow the four primary links and Demo in both languages. Search Documentation for PKCE and check the matching Standards guide. Check the console for errors and network requests for missing styles, icons, scripts and dictionaries.
 6. Repeat the affected flow on a narrow screen and run the [accessibility checklist](../ACCESSIBILITY.md#reviewing-a-change).
 
 ## Documentation checks

@@ -1,6 +1,6 @@
 # Ontarchon field guide
 
-Choose a product to learn its role, or follow a postcode correction from a definition to a record, an API response and a history entry.
+Explore open standards and product guides, or follow a postcode correction from a definition to a record, an API response and a history entry.
 
 ## Product tour
 
@@ -14,7 +14,7 @@ Does a customer move when an address is corrected? [Separate the address from th
 
 Each Node manages its own records. A shared definition helps two teams recognise the same idea even when their fields have different names. [Trace a term to its field](vocabulary.md) across Lexicon, Ontology and a Node model.
 
-## Standards
+## API contracts
 
 An application needs to know which operation to call and how to interpret the response. [Read a contract](contracts.md) and check what a valid postcode can tell you.
 

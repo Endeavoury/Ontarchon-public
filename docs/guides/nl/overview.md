@@ -1,6 +1,6 @@
 # Praktijkgids Ontarchon
 
-Kies een product en ontdek zijn rol of volg een postcodecorrectie van de definitie tot het gegeven, het antwoord van de API en de versiegeschiedenis.
+Ontdek open standaarden en productgidsen of volg een postcodecorrectie van de definitie tot het gegeven, het antwoord van de API en de versiegeschiedenis.
 
 ## Productrondleiding
 
@@ -14,7 +14,7 @@ Verhuist een klant als iemand een adres corrigeert? [Maak onderscheid tussen het
 
 Elke Node beheert eigen records. Een gedeelde definitie helpt teams hetzelfde begrip te herkennen, ook als hun veldnamen verschillen. [Volg een begrip tot aan het veld](vocabulary.md) via Lexicon, Ontology en het Node-model.
 
-## Standaarden
+## API-contracten
 
 Een toepassing moet weten welke bewerking ze kan aanroepen en hoe ze het resultaat moet lezen. [Lees een API-contract](contracts.md) en ontdek wat een geldige postcode je vertelt.
 

@@ -1,4 +1,6 @@
 window.ONTARCHON_I18N = Object.fromEntries([
+  "Home",
+  "Walkthrough",
   "A supplier address in practice",
   "Two systems display a postcode. Find the Node responsible for the address object type and route the correction to its owner.",
   "Before changing a shared address, trace the suppliers that reference it. Check whether each link represents a delivery address or a billing address.",

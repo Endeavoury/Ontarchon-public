@@ -23,7 +23,7 @@ This repository contains the **public website**. Its interactive map and 14 prod
 | How can we trust a change? | **Steward** records accountability, **Resolve** handles duplicates and **Chronicle** preserves history. |
 | How do applications receive data? | **Gateway** exposes APIs and **Relay** distributes events. |
 
-Open **Products** for the full catalogue or read the field guide in [English](docs/guides/en/overview.md) or [Dutch](docs/guides/nl/overview.md). The website builds its Documentation directory from the Markdown guides for [applications](docs/guides/en/applications/) and [capabilities](docs/guides/en/capabilities/), also available in Dutch under [toepassingen](docs/guides/nl/applications/) and [mogelijkheden](docs/guides/nl/capabilities/). Select **NL** or **EN** to change languages on the current page.
+Open [Platform](https://ontarchon.com/en/platform.html#products) for the walkthrough and product catalogue. Browse [Documentation](https://ontarchon.com/en/documentation.html) for the Markdown guides to [standards](docs/guides/en/standards/), [applications](docs/guides/en/applications/) and [capabilities](docs/guides/en/capabilities/). The [Dutch directory](https://ontarchon.com/nl/documentation.html) uses the matching [Dutch guides](docs/guides/nl/). Select **NL** or **EN** to change languages on the current page.
 
 ## Run locally
 

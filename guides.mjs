@@ -5,10 +5,10 @@ import MarkdownIt from 'markdown-it';
 const md = new MarkdownIt({ html: false });
 const escape = md.utils.escapeHtml;
 const introduction = ['overview', 'tour', 'authority', 'vocabulary', 'contracts', 'history'];
-const groups = ['', 'applications', 'capabilities'];
+const groups = ['', 'standards', 'applications', 'capabilities'];
 const route = slug => slug === 'overview' ? 'documentation.html' : `documentation/${slug}.html`;
 const href = slug => `/en/${route(slug)}`;
-const legacy = ['start', 'lifecycle', 'architecture', 'standards', 'trust'];
+const legacy = ['start', 'lifecycle', 'architecture', 'api-contracts', 'trust'];
 
 function discover(root, lang) {
   const files = new Map();
@@ -75,7 +75,9 @@ export function guides(lang, products, root = 'docs/guides') {
   const chapters = [...files.values()].sort((a, b) => rank(a) - rank(b))
     .map(item => readChapter(root, lang, files, item));
   for (const key of products) {
-    if (!chapters.some(item => item.group && item.slug === key)) throw Error(`Missing product guide: ${key}`);
+    if (!chapters.some(item => ['applications', 'capabilities'].includes(item.group) && item.slug === key)) {
+      throw Error(`Missing product guide: ${key}`);
+    }
   }
   const t = (en, nl) => lang === 'nl' ? nl : en;
   const label = t('Documentation', 'Documentatie');
@@ -85,9 +87,14 @@ export function guides(lang, products, root = 'docs/guides') {
 
   const sections = [
     { id: '', label: t('Field guide', 'Praktijkgids') },
+    { id: 'standards', label: t('Standards', 'Standaarden'),
+      note: t('Choose a standard for your task. Each guide pairs a worked example with the original specifications.',
+        'Kies een standaard voor je taak. Elke gids combineert een uitgewerkt voorbeeld met de oorspronkelijke specificaties.') },
     { id: 'applications', label: t('Applications', 'Toepassingen'),
+      category: t('Application guide', 'Toepassingsgids'),
       note: t('Try these workspaces with fictional records in the demo.', 'Probeer deze werkruimten met fictieve records in de demo.') },
     { id: 'capabilities', label: t('Capabilities', 'Mogelijkheden'),
+      category: t('Capability guide', 'Gids voor mogelijkheden'),
       note: t('Work through design and review exercises. These capabilities have no separate demo application.',
         'Oefen met ontwerp en controle. Deze mogelijkheden hebben geen eigen demotoepassing.') }
   ].map(section => ({ ...section, items: chapters.filter(item => item.group === section.id) }));
@@ -97,6 +104,7 @@ export function guides(lang, products, root = 'docs/guides') {
       ${section.items.map(item => `<a href="${href(item.slug)}">
         <strong>${escape(item.title)}</strong><span>${escape(item.description)}</span></a>`).join('\n')}
     </section>`).join('\n');
+  const categories = Object.fromEntries(sections.map(s => [s.id, s.category || s.label]));
   const pages = chapters.map((chapter, i) => ({
     page: route(chapter.slug),
     title: `${escape(chapter.title)} · Ontarchon ${label}`,
@@ -116,8 +124,7 @@ export function guides(lang, products, root = 'docs/guides') {
         </details>
       </aside>
       <article class="guide-copy">
-        ${chapter.group ? `<p class="eyebrow">${chapter.group === 'applications'
-          ? t('Application guide', 'Toepassingsgids') : t('Capability guide', 'Gids voor mogelijkheden')}</p>` : ''}
+        ${chapter.group ? `<p class="eyebrow"><a href="${href('overview')}#${chapter.group}">${categories[chapter.group]}</a></p>` : ''}
         ${chapter.intro}
         ${chapter.slug === 'overview' ? catalogue : ''}
         ${chapter.content}
@@ -134,5 +141,5 @@ export function guides(lang, products, root = 'docs/guides') {
         <a class="source" href="https://github.com/Endeavoury/Ontarchon-public/blob/master/${chapter.path}">${t('View Markdown', 'Bekijk Markdown')} ↗</a>
       </nav>`
   }));
-  return { pages, search: Object.fromEntries(chapters.map(c => [c.slug, c.search])) };
+  return { pages, search: Object.fromEntries(chapters.map(c => [c.slug, `${categories[c.group]} ${c.search}`])) };
 }

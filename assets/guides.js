@@ -1,4 +1,3 @@
-document.querySelector(`.site-header a[href="${languageRoot}documentation.html"]`)?.setAttribute('aria-current', 'page');
 const index = document.querySelector('.guide-index');
 const search = index.querySelector('input');
 const links = [...index.querySelectorAll('a')];

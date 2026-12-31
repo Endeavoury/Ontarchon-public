@@ -2,6 +2,12 @@
 
 This log covers the public website and its repository documentation. See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for tagged snapshots.
 
+## [v1.5.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.5.0) · 2026-12-31
+
+- Combine the Platform walkthrough, five applications and nine capabilities on one page.
+- Move Standards into four searchable English and Dutch guides. Redirect existing Products and Standards bookmarks to their new destinations.
+- Configure weekly Dependabot updates for npm and GitHub Actions.
+
 ## [v1.4.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.4.0) · 2026-12-31
 
 - Add English and Dutch guides for five applications and nine capabilities, with worked examples and links from each product page.

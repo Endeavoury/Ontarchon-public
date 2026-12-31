@@ -1,4 +1,6 @@
 window.ONTARCHON_I18N = {
+  "Home": "Home",
+  "Walkthrough": "Stappenplan",
   "A supplier address in practice": "Een leveranciersadres in de praktijk",
   "Two systems display a postcode. Find the Node responsible for the address object type and route the correction to its owner.": "Twee systemen tonen een postcode. Zoek de Node die het objecttype adres beheert en stuur de correctie naar de eigenaar.",
   "Before changing a shared address, trace the suppliers that reference it. Check whether each link represents a delivery address or a billing address.": "Zoek voor een adreswijziging welke leveranciers naar het adres verwijzen. Controleer per relatie of het om een afleveradres of een factuuradres gaat.",
