@@ -24,4 +24,20 @@ if (tour) {
   document.querySelector('#try-product').href = siteRoot + 'demo/' + key + '/';
 } else {
   document.querySelector('#product-kicker').textContent = 'Product capability';
+  const examples = {
+    registry: ['authority', 'Two systems display a postcode. Find the Node responsible for the address object type and route the correction to its owner.'],
+    graph: ['authority', 'Before changing a shared address, trace the suppliers that reference it. Check whether each link represents a delivery address or a billing address.'],
+    forge: ['vocabulary', 'A supplier can now deliver to two warehouses. Review the cardinality of the address relationship and decide how to represent existing single destinations.'],
+    semantics: ['vocabulary', 'Compare the delivery address definition with its model and constraints. Test whether a graph containing a destination without a postcode passes validation.'],
+    chronicle: ['history', 'A label was printed before the postcode changed. Compare the versions on either side of the print time and check which value appears on the label.'],
+    steward: ['history', 'A buyer reports the wrong postcode. Identify who can approve a correction and keep the evidence with the request so another steward can review the decision.'],
+    gateway: ['contracts', 'An order client needs the current delivery address. Check the response schema and decide how the client handles a missing or invalid postcode.'],
+    resolve: ['authority', 'Two suppliers share a warehouse. Compare their registration identifiers before treating them as duplicates. A shared postcode alone cannot establish identity.'],
+    relay: ['contracts', 'A shipping system receives an address change twice. Use an event identifier to detect repeat delivery and avoid printing the same replacement label twice.']
+  };
+  const [chapter, example] = examples[key];
+  const section = document.querySelector('#capability-example');
+  section.querySelector('p').textContent = example;
+  section.querySelector('a').href = `${languageRoot}documentation/${chapter}.html`;
+  section.hidden = false;
 }

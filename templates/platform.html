@@ -7,6 +7,7 @@
     <title>Ontarchon Platform</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="page.css">
+    <link rel="stylesheet" href="explore.css">
 </head>
 <body>
 <header class="site-header"><a class="brand" href="index.html"><span
@@ -15,10 +16,44 @@
             href="documentation.html">Documentation</a></nav>
 </header>
 <main class="page-main">
-    <section class="page-hero"><p class="eyebrow">The Ontarchon platform</p>
+    <section class="split-hero">
+      <div class="page-hero"><p class="eyebrow">The Ontarchon platform</p>
         <h1>Manage master data at its source</h1>
         <p>An address, a person and a parcel can appear together on one screen. Their records belong to different teams. Ontarchon keeps those responsibilities visible from the first definition to the latest update.</p>
+        <a class="inline-link" href="documentation/authority.html">Read the ownership guide <span aria-hidden="true">→</span></a>
+      </div>
+      <fieldset class="scenario">
+        <legend>What changed?</legend>
+        <input type="radio" name="change" id="correction" checked>
+        <label for="correction">Postcode correction</label>
+        <input type="radio" name="change" id="move">
+        <label for="move">Supplier move</label>
+        <div class="record">
+          <svg aria-hidden="true"><use href="icons.svg#node"/></svg>
+          <div><small>Procurement · Supplier</small><strong>S-42</strong></div>
+          <div class="reference"><small>Delivery address</small><strong class="correction">A-17</strong><strong class="move"><s>A-17</s> → A-28</strong></div>
+        </div>
+        <div class="record">
+          <svg aria-hidden="true"><use href="icons.svg#node"/></svg>
+          <div><small>Address register</small><strong>A-17</strong></div>
+          <div class="reference"><small>Postcode</small><strong class="correction"><s>1234 AB</s> → 1234 AC</strong><strong class="move">1234 AB</strong></div>
+        </div>
+        <p class="correction">The address team corrects A-17. Every supplier that points to it keeps the same reference.</p>
+        <p class="move">Procurement links S-42 to A-28. The postcode on A-17 stays valid for everyone still there.</p>
+      </fieldset>
     </section>
+    <section class="reading">
+      <p class="eyebrow">From source to application</p>
+      <h2>Follow a correction across teams</h2>
+      <dl>
+        <div><dt><a href="product/nexus/">01 · Nexus</a></dt><dd>A buyer reports the error. Look up the address object type and its authoritative Node. Send the address identifier to the team that owns the postcode.</dd></div>
+        <div><dt><a href="product/studio/">02 · Studio</a></dt><dd>The address steward opens the record and checks the evidence. A valid format alone cannot tell the steward whether the postcode belongs to this house number.</dd></div>
+        <div><dt><a href="product/node/">03 · Node</a></dt><dd>The Node checks the change against its model and records a version. Compare the old and new postcode and verify that the address identifier stayed the same.</dd></div>
+        <div><dt><a href="documentation/contracts.html">04 · API</a></dt><dd>The order system can read the address again by identifier. If a shipping label already exists, the fulfilment team decides whether to reprint it.</dd></div>
+      </dl>
+      <a class="inline-link" href="documentation/history.html">Compare two versions <span aria-hidden="true">→</span></a>
+    </section>
+    <h2 class="chapter-title">How the domains fit together</h2>
     <section class="page-grid">
         <article class="page-card dark">
             <svg class="icon">

@@ -3,82 +3,19 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Follow a record through the suite, then explore the models, interfaces and controls that support it.">
-    <title>Ontarchon product guide</title>
+    <meta name="description" content="{{description}}">
+    <title>{{title}}</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="page.css">
-    <link rel="stylesheet" href="docs.css">
+    <link rel="stylesheet" href="guides.css">
+    <script defer src="guides.js"></script>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="index.html"><span
-        class="brand-mark">O</span><span><b>ONTARCHON</b><small>Product guide</small></span></a>
-    <nav><a href="index.html#products">Products</a><a href="/demo" class="button button-small">Demo <span>↗</span></a>
-    </nav>
+<header class="site-header">
+    <a class="brand" href="/en/">Ontarchon</a>
+    <nav><a href="/en/products.html">Products</a><a href="/en/documentation.html">Documentation</a></nav>
 </header>
-<main class="page-main">
-    <section class="page-hero">
-        <p class="eyebrow">Ontarchon documentation</p>
-        <h1>A practical guide to Ontarchon</h1>
-        <p>Follow a record through the suite, then explore the models, interfaces and controls that support it.</p>
-    </section>
-    <nav class="docs-nav" aria-label="Guide sections">
-        <a href="#start">Product tour</a><a href="#lifecycle">Operating model</a>
-        <a href="#architecture">Architecture</a><a href="#standards">Standards</a><a href="#trust">Trust model</a>
-    </nav>
-    <section class="reading" id="start">
-        <h2>Try all five products</h2>
-        <p>The demo uses fictional records. Each app starts with a fresh copy. Reload to undo your edits.</p>
-        <dl>
-            <div><dt><a class="inline-link" href="/demo/nexus" data-i18n-ignore>Nexus <span aria-hidden="true">↗</span></a></dt><dd>Open the landscape and select the address and buildings registry (BAG). Compare its object types with those of the population registry (BRP).</dd></div>
-            <div><dt><a class="inline-link" href="/demo/studio" data-i18n-ignore>Studio <span aria-hidden="true">↗</span></a></dt><dd>Choose BAG, open Nummeraanduiding and select a record. Change its postcode, save it and compare the latest two versions in the history.</dd></div>
-            <div><dt><a class="inline-link" href="/demo/node" data-i18n-ignore>Node <span aria-hidden="true">↗</span></a></dt><dd>Open API explorer. Expand the GET operation for nummeraanduidingen in Swagger UI. Choose “Try it out” and “Execute”. Compare the returned identifiers and postcodes.</dd></div>
-            <div><dt><a class="inline-link" href="/demo/lexicon" data-i18n-ignore>Lexicon <span aria-hidden="true">↗</span></a></dt><dd>Search for Persoon in the vocabulary. Read the definition, inspect the source and find the relationship to an address.</dd></div>
-            <div><dt><a class="inline-link" href="/demo/ontology" data-i18n-ignore>Ontology <span aria-hidden="true">↗</span></a></dt><dd>Find the class Persoon. Examine its attributes and relationships, then inspect the mappings to the object types used by the Nodes.</dd></div>
-        </dl>
-    </section>
-    <section id="lifecycle" class="doc-section"><p class="eyebrow">01 / Operating model</p>
-        <h2>Model once. Operate continuously.</h2>
-        <div class="doc-steps">
-            <div><strong>01</strong>
-                <h3>Define</h3>
-                <p>Describe terms in Lexicon, map concepts in Ontology and configure the Node model.</p></div>
-            <div><strong>02</strong>
-                <h3>Publish</h3>
-                <p>Node generates APIs, schemas, MIM and semantic artefacts.</p></div>
-            <div><strong>03</strong>
-                <h3>Govern</h3>
-                <p>Stewards assign authority, monitor quality and retain history.</p></div>
-            <div><strong>04</strong>
-                <h3>Connect</h3>
-                <p>Gateway and Relay deliver trusted data to applications and partners.</p></div>
-        </div>
-    </section>
-    <section id="architecture" class="doc-section"><p class="eyebrow">02 / Architecture</p>
-        <h2>Federation without fragmentation.</h2>
-        <p>Deploy Nodes where ownership requires them. Registry records endpoints, authority and owners. Nexus consumes
-            those declarations rather than copying master data; Studio remains bounded to one Node.</p>
-        <pre><code>Forge → Node → Gateway / Semantics → Nexus | Chronicle + Steward |
-            Registry
-        </code></pre>
-    </section>
-    <section id="standards" class="doc-section"><p class="eyebrow">03 / Standards</p>
-        <h2>Interoperability is built in.</h2>
-        <p>OpenAPI 3.1, JSON Schema, MIM, NL-SBB, RDF, OWL, SHACL, OAuth 2.0, OpenID Connect, PKCE, TOOI URI strategy
-            and RFC 9457 make Ontarchon understandable to people and machines.</p></section>
-    <section id="trust" class="doc-section"><p class="eyebrow">04 / Trust model</p>
-        <h2>Evidence for every decision.</h2>
-        <div class="trust-grid">
-            <div><h3>Least privilege</h3>
-                <p>Keycloak identity and ABAC restrict access by role, system and object type.</p></div>
-            <div><h3>Immutable history</h3>
-                <p>Mutations create versions and audit evidence, including safe relationship migrations.</p></div>
-            <div><h3>Clear authority</h3>
-                <p>Every root type has an explicit authoritative Node and owner.</p></div>
-            <div><h3>Operational isolation</h3>
-                <p>Databases, volumes and configuration remain isolated per Node.</p></div>
-        </div>
-    </section>
-    <div class="actions"><a class="primary" href="architecture.html">See the architecture <span aria-hidden="true">→</span></a><a class="secondary" href="/demo">Explore the demo <span aria-hidden="true">↗</span></a></div>
+<main class="page-main guide" data-i18n-ignore>
+    {{body}}
 </main>
 </body>
 </html>

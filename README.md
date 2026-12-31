@@ -23,15 +23,16 @@ This repository contains the **public website**. Its interactive map and 14 prod
 | How can we trust a change? | **Steward** records accountability, **Resolve** handles duplicates and **Chronicle** preserves history. |
 | How do applications receive data? | **Gateway** exposes APIs and **Relay** distributes events. |
 
-Open **Products** for the full catalogue or **Documentation** for the operating model. Select **NL** or **EN** to change languages on the current page.
+Open **Products** for the full catalogue or read the field guide in [English](docs/guides/en/overview.md) or [Dutch](docs/guides/nl/overview.md). The same Markdown files become the website’s Documentation pages. Select **NL** or **EN** to change languages on the current page.
 
 ## Run locally
 
-Use a current Node.js LTS release and Python 3 for the preview server. The build uses Node's built-in modules and the browser assets included here.
+Use a current Node.js LTS release and Python 3 for the preview server. The build uses markdown-it to render the guides to static HTML.
 
 ```sh
 git clone https://github.com/Endeavoury/Ontarchon-public.git
 cd Ontarchon-public
+npm ci --ignore-scripts
 node build.mjs
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```

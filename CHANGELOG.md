@@ -2,6 +2,12 @@
 
 This log covers the public website and its repository documentation. See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for tagged snapshots.
 
+## [v1.3.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.3.0) · 2026-12-31
+
+- Read and search six guides in English or Dutch, built from Markdown in this repository.
+- Compare a postcode correction with a supplier move on Platform.
+- Explore worked examples and specification links on Standards. Find a demo, guide or practical example for each product and capability.
+
 ## [v1.2.1](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.2.1) · 2026-12-31
 
 - Add a Back to website link to every demo header, including the Node API explorer.

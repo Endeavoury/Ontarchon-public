@@ -1,4 +1,5 @@
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { guides } from './guides.mjs';
 
 const output = 'dist/Ontarchon-public';
 rmSync(output, { recursive: true, force: true });
@@ -26,15 +27,20 @@ if (!products.length) throw Error('Missing product routes');
 for (const lang of ['en', 'nl']) {
   for (const file of readdirSync('templates')) {
     const template = readFileSync('templates/' + file, 'utf8');
-    const pages = file === 'product.html' ? products.map(key => `product/${key}/index.html`) : [file];
-    for (const page of pages) {
+    const pages = file === 'documentation.html' ? guides(lang)
+      : file === 'product.html' ? products.map(key => ({ page: `product/${key}/index.html` }))
+      : [{ page: file }];
+    for (const { page, title, description, body } of pages) {
       const root = '../'.repeat(page.split('/').length);
       const html = template.replace('lang="en"', `lang="${lang}"`)
+        .replace('{{title}}', () => title)
+        .replace('{{description}}', () => description)
+        .replace('{{body}}', () => body)
         .replace('<head>', '<head>' + head)
         .replace('</head>', appearance + '</head>')
         .replace('</body>', footer + '</body>')
         .replaceAll('href="/en/', `href="${root}${lang}/`)
-        .replace(/href="\/demo(?:\/([a-z]+))?"/g, (_, app) => `href="${root}demo/${app ? app + '/' : ''}"`)
+        .replace(/href="\/demo(?:\/([a-z-]+))?"/g, (_, app) => `href="${root}demo/${app ? app + '/' : ''}"`)
         .replace(/(src|href)="\/?([^"]+\.(?:js|css|svg|webp))(?=["#])/g, `$1="${root}$2`);
       const path = `${output}/${lang}/${page}`;
       mkdirSync(path.slice(0, path.lastIndexOf('/')), { recursive: true });
