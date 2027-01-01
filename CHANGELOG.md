@@ -2,6 +2,10 @@
 
 This log covers the public website and its repository documentation. See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for tagged snapshots.
 
+## [v1.5.1](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.5.1) · 2027-01-01
+
+- Refresh all five product demos with responsive tables and movable, resizable dashboard panels in Studio and Nexus. Reload the page to reset demo edits.
+
 ## [v1.5.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.5.0) · 2026-12-31
 
 - Combine the Platform walkthrough, five applications and nine capabilities on one page.
