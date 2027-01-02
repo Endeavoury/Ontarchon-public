@@ -8,7 +8,7 @@ With the GitHub CLI, GNU tar and coreutils, start in an empty directory:
 
 ```bash
 set -e
-version=v1.6.0
+version=v1.6.1
 gh release download "$version" --repo Endeavoury/Ontarchon-public \
   --pattern SHA256SUMS --pattern "ontarchon-site-$version.tar.gz"
 sha256sum --check --ignore-missing SHA256SUMS
@@ -21,4 +21,4 @@ Visit [English](http://127.0.0.1:8080/en/) or [Nederlands](http://127.0.0.1:8080
 
 ## For maintainers
 
-Publish only verified artifacts from the private build. Update `VERSION`, guides and changelog together. Tag a public documentation commit, keep source history separate, and never merge binary staging branches. Updating `VERSION` alone does not publish or deploy the website.
+Publish only verified artifacts from the private build. Update `VERSION`, guides and changelog together. The [release history](https://ontarchon.com/releases/) is generated from [CHANGELOG.md](../CHANGELOG.md). Start each entry with `## [vX.Y.Z](https://github.com/Endeavoury/Ontarchon-public/releases/tag/vX.Y.Z) · YYYY-MM-DD`, newest first. The first bullet is the summary. Tag a public documentation commit, keep source history separate, and never merge binary staging branches. Updating `VERSION` alone does not publish or deploy the website.

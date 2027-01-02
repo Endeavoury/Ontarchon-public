@@ -2,11 +2,22 @@
 
 See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for downloads.
 
-## v1.6.0
+## [v1.6.1](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.6.1) · 2027-01-02
+
+- Pull all six Ontarchon images from GitHub Container Registry or download the Docker archives for offline installation.
+- Browse the release history on the website, open version-specific notes and find checksums for published downloads.
+- Use a versioned image tag for repeatable deployments. Website and product packages share the same version.
+
+## [v1.6.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.6.0) · 2027-01-02
 
 - The English and Dutch website, demos and six Linux/amd64 Docker images now share one version.
 - The Website image serves the same static pages as the downloadable site archive.
 - This repository now contains public documentation and releases. Website development has moved to the private platform repository.
+
+## [platform-v1.0.28](https://github.com/Endeavoury/Ontarchon-public/releases/tag/platform-v1.0.28) · 2027-01-02
+
+- Download the first public Linux/amd64 Docker archives for Node, Lexicon, Ontology, Studio, Nexus and Website.
+- Verify SHA256SUMS before loading. This platform release used a separate version from the website.
 
 ## [v1.5.1](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.5.1) · 2027-01-01
 
@@ -53,7 +64,7 @@ See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) f
 ## [v1.0.1](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.0.1) · 2026-12-29
 
 - Removed the Demo button from the shared header and documentation navigation. The interactive product map remains available.
-- Added version selection through [VERSION](VERSION) for repeatable deployments.
+- Added version selection through [VERSION](https://github.com/Endeavoury/Ontarchon-public/blob/v1.0.1/VERSION) for repeatable deployments.
 
 ## [v1.0.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.0.0) · 2026-12-29
 

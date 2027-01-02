@@ -1,6 +1,6 @@
 # Ontarchon
 
-[Website](https://ontarchon.com/) · [Latest release](https://github.com/Endeavoury/Ontarchon-public/releases/latest) · [Docker instructions](DOCKER.md) · [Support](SUPPORT.md)
+[Website](https://ontarchon.com/) · [Release history](https://ontarchon.com/releases/) · [Latest release](https://github.com/Endeavoury/Ontarchon-public/releases/latest) · [Docker instructions](DOCKER.md) · [Support](SUPPORT.md)
 
 Ontarchon connects records maintained by different teams to shared definitions, ownership, relationships and change history.
 
@@ -14,7 +14,7 @@ This repository contains **public documentation and releases**. Website and plat
 
 ## One version for the website and products
 
-Starting with [v1.6.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.6.0), each release includes the English and Dutch website, Docker images for Node, Lexicon, Ontology, Studio, Nexus and Website, and SHA256SUMS. Download release assets for installation. GitHub's automatic source archives contain documentation.
+Starting with [v1.6.0](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.6.0), each release includes the English and Dutch website, Docker images for Node, Lexicon, Ontology, Studio, Nexus and Website, and SHA256SUMS. Pull the [GitHub container packages](https://github.com/Endeavoury?tab=packages&repo_name=Ontarchon-public) directly or download release assets for offline installation. GitHub's automatic source archives contain documentation.
 
 ## License and support
 
