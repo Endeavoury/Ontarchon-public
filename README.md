@@ -13,6 +13,10 @@ This repository contains the **public website**. Its interactive map and 14 prod
 
 [Try the five demos](https://ontarchon.com/demo/) with fictional records from ten registry models. Changes are local to the current page and reset on reload. The API examples are simulated.
 
+## Platform Docker images
+
+See [Docker downloads and verification](DOCKER.md) for versioned platform releases. These proprietary images are distributed separately from this Apache-2.0 website. The website version and the platform version are independent.
+
 ## Explore the platform
 
 | Question | Where to start |
