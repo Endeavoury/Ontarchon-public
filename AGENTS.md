@@ -1,3 +1,3 @@
 # Public distribution boundary
 
-Maintain the public website, guides and Docker download instructions here. Never import private platform history, implementation files, build contexts, source maps, symbols, credentials or internal release notes. Platform downloads belong in GitHub Release assets under `platform-vMAJOR.MINOR.PATCH`, with checksums. Target a public commit only. Keep the website's `VERSION`, plain `v` tags and Pages deployment independent of platform releases.
+This repository holds public documentation and releases only. Keep website and product implementation, build scripts, tests, source maps, symbols, credentials and private Git history out of the documentation branch. Each `vMAJOR.MINOR.PATCH` release includes the built static site, six Docker images and SHA256SUMS. Only tag a public documentation commit. Never merge temporary release branches. Read [Releases](docs/RELEASING.md) before updating VERSION.

@@ -1,38 +1,24 @@
-# Publishing to GitHub Pages
+# Combined releases
 
-[Publish Ontarchon](../.github/workflows/pages.yml) builds a tagged snapshot, creates the GitHub release if needed and deploys the generated site. The Pages source must be GitHub Actions. A documentation commit on its own leaves the published site unchanged.
+The [latest release](https://github.com/Endeavoury/Ontarchon-public/releases/latest) contains six [Docker images](../DOCKER.md), a static site archive and SHA256SUMS. Each file uses the same version. Earlier website tags through `v1.5.1` and the separate `platform-v1.0.28` release are historical.
 
-## Release a website change
+## Host the static site
 
-1. Merge the reviewed website changes into `master`. Update the [changelog](../CHANGELOG.md) and complete the [preview checks](TESTING.md).
-2. Start from a clean, current `master`. Select an unused tag in `vMAJOR.MINOR.PATCH` format. The example uses `v1.0.2`. Check existing tags before using it.
-3. Tag the tested site commit, push that tag, then commit the matching [VERSION](../VERSION) value on `master`.
+With the GitHub CLI, GNU tar and coreutils, start in an empty directory:
 
-```sh
-git switch master
-git pull --ff-only origin master
-git status --short
-git tag --list
+```bash
+set -e
+version=v1.6.0
+gh release download "$version" --repo Endeavoury/Ontarchon-public \
+  --pattern SHA256SUMS --pattern "ontarchon-site-$version.tar.gz"
+sha256sum --check --ignore-missing SHA256SUMS
+mkdir site
+tar -xzf "ontarchon-site-$version.tar.gz" -C site
+python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
-After confirming the working tree is clean and the tag is available, run the publication steps.
+Visit [English](http://127.0.0.1:8080/en/) or [Nederlands](http://127.0.0.1:8080/nl/). The demos use fictional data. To restore an earlier combined website, extract that release into a fresh directory and switch your static host to it.
 
-```sh
-version=v1.0.2
-git tag -a "$version" -m "Release Ontarchon website $version" &&
-  git push origin "refs/tags/$version" &&
-  printf '%s\n' "$version" > VERSION &&
-  git add VERSION &&
-  git commit -m "Publish Ontarchon website $version" &&
-  git push origin master
-```
+## For maintainers
 
-4. Check [Actions](https://github.com/Endeavoury/Ontarchon-public/actions/workflows/pages.yml) for successful build, release and deploy jobs. Check the [release](https://github.com/Endeavoury/Ontarchon-public/releases) and visit the deployment URL. Verify both languages, a deep product link and HTTPS.
-
-## Other triggers and recovery
-
-- **Published release** — Publishing a release through GitHub builds its tag and skips duplicate release creation. Check `VERSION` separately before a later manual run.
-- **Manual retry** — Run the workflow on `master` to deploy the tag in `VERSION`. Running on a tag selects that tag directly.
-- **Rollback** — Restore a known good tag in `VERSION` and push the change to `master`. If the file already points to that tag, use the manual workflow. Keep existing tags intact.
-- **Missing tag** — Compare the exact value in `VERSION` with remote tags. A tag push alone does not trigger this workflow.
-- **Failed deployment** — Check job logs, Pages source and environment approvals. A release can exist even if deployment failed. Retry after correcting the cause.
+Publish only verified artifacts from the private build. Update `VERSION`, guides and changelog together. Tag a public documentation commit, keep source history separate, and never merge binary staging branches. Updating `VERSION` alone does not publish or deploy the website.

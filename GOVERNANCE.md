@@ -1,6 +1,6 @@
 # Project governance
 
-The [Endeavoury/Ontarchon-public](https://github.com/Endeavoury/Ontarchon-public) repository covers the public website and its documentation. Product runtime decisions belong with the teams maintaining those systems.
+The [Endeavoury/Ontarchon-public](https://github.com/Endeavoury/Ontarchon-public) repository covers public documentation and releases. Website and product development take place in the private platform repository.
 
 ## How decisions are made
 

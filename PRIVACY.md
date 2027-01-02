@@ -4,7 +4,7 @@ These notes describe the public site's code and hosting. Separate Ontarchon inst
 
 ## In your browser
 
-The landing page reads the browser's preferred languages to choose the initial English or Dutch URL. On a localized page, [site-lang.js](assets/site-lang.js) writes `en` or `nl` to local storage under `ontarchon-language`. Clearing the site's browser data removes that entry. Opening a localized page writes it again.
+The landing page reads the browser's preferred languages to choose the initial English or Dutch URL. Visiting a localized page writes `en` or `nl` to local storage under `ontarchon-language`. Clearing the site's browser data removes that entry. Opening a localized page writes it again.
 
 The language switch changes the URL. Bookmark a specific language URL to return to it directly. The root redirect uses browser preferences even when a language value is stored.
 

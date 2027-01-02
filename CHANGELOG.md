@@ -1,6 +1,12 @@
 # Changelog
 
-This log covers the public website and its repository documentation. See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for tagged snapshots.
+See [GitHub Releases](https://github.com/Endeavoury/Ontarchon-public/releases) for downloads.
+
+## v1.6.0
+
+- The English and Dutch website, demos and six Linux/amd64 Docker images now share one version.
+- The Website image serves the same static pages as the downloadable site archive.
+- This repository now contains public documentation and releases. Website development has moved to the private platform repository.
 
 ## [v1.5.1](https://github.com/Endeavoury/Ontarchon-public/releases/tag/v1.5.1) · 2027-01-01
 

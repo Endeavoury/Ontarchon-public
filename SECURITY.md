@@ -1,6 +1,6 @@
 # Security policy
 
-This repository publishes the static Ontarchon website. Its security scope includes browser scripts, bundled dependencies, build inputs, release automation and the deployed pages.
+Report issues affecting public documentation, Docker images, website downloads and deployed pages privately.
 
 ## Report a concern privately
 
@@ -16,4 +16,4 @@ Identify the affected version using the [release history](https://github.com/End
 
 ## For maintainers
 
-Review changes to the publishing workflow and bundled scripts carefully. Everything in `assets/` is copied to the public site. If a secret is exposed, revoke or rotate it promptly and review affected artifacts and history. Removing a file from the latest commit alone leaves earlier copies accessible.
+Review release artifacts carefully. If a secret is exposed, revoke or rotate it promptly and review affected artifacts and history. Removing a file from the latest commit alone leaves earlier copies accessible.
