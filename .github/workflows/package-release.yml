@@ -1,0 +1,32 @@
+name: Publish v1.6.0 GitHub containers
+on:
+  push:
+    branches: [master]
+    paths: [.github/workflows/package-release.yml]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  containers:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch verified public Docker archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.6.0 --repo Endeavoury/Ontarchon-public --pattern SHA256SUMS --pattern '*.tar.gz'
+          echo '67d66766c845a09ee32af0e27aa123f7261af306971b30b97fe05ce398fab6dd  SHA256SUMS' | sha256sum -c
+          sha256sum -c SHA256SUMS
+      - name: Publish versioned images to GitHub Packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for product in node lexicon ontology studio nexus website; do
+            image=ghcr.io/endeavoury/ontarchon-public/$product
+            docker load -i "ontarchon-$product-v1.6.0-linux-amd64.tar.gz"
+            docker tag "ontarchon-$product:v1.6.0" "$image:v1.6.0"
+            docker push "$image:v1.6.0"
+            docker buildx imagetools inspect "$image:v1.6.0"
+          done
