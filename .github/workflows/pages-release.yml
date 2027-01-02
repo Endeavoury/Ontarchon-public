@@ -1,0 +1,30 @@
+name: Deploy Ontarchon v1.6.1 website artifact
+on:
+  push:
+    branches: [master]
+    paths: [.github/workflows/pages-release.yml]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: github.repository == 'Endeavoury/Ontarchon-public' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Fetch and verify the released website
+        run: |
+          curl -fsSL 'https://github.com/Endeavoury/Ontarchon-public/releases/download/v1.6.1/ontarchon-site-v1.6.1.tar.gz' -o site.tar.gz
+          echo 'b66f9cd857111a4a040b26bdd08bc5cd30af94258796be788359c9667db08fe3  site.tar.gz' | sha256sum -c
+          mkdir site
+          tar -xzf site.tar.gz -C site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publish
+        uses: actions/deploy-pages@v5
