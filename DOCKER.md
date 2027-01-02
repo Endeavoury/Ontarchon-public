@@ -39,4 +39,13 @@ Open http://127.0.0.1:8080. Replace `website` with `node`, `lexicon`, `ontology`
 
 The other services require configuration: Node needs a canonical model, database and authentication settings; Ontology needs its configuration document; Lexicon needs persistent storage for edits; Studio and Nexus need reachable API and identity endpoints. Supply deployment-specific configuration and secrets at runtime. Back up data before upgrades and run Node migrations explicitly before rollout.
 
-The platform is closed source. The website repository's Apache-2.0 license does not license proprietary platform components. Third-party components retain their own licenses. Consult your Ontarchon agreement for platform usage rights.
+Node, Lexicon, Ontology, Studio and Nexus are proprietary. Images offered under
+the [Ontarchon Community License 1.0](COMMUNITY-LICENSE.md) permit free
+non-commercial use and a 30-day internal, non-production commercial evaluation.
+[Request a paid license](https://github.com/Endeavoury/Ontarchon-public/issues/new?template=commercial_license.md)
+before other commercial use. Filing an issue grants no commercial rights.
+
+Images that bundle these terms include `/licenses/ontarchon/LICENSE.md`.
+The Website image uses the [Apache 2.0 license](LICENSE) for the website.
+Third-party components retain their own licenses. For earlier releases, consult
+the terms supplied with your release or your separate Ontarchon agreement.
